@@ -3,23 +3,24 @@
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { GalleryItem } from '@/types';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-  X,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 
 interface ProjectGalleryProps {
   gallery: GalleryItem[];
   title: string;
+  lang?: 'id' | 'en';
 }
 
-export default function ProjectGallery({ gallery, title }: ProjectGalleryProps) {
+export default function ProjectGallery({
+  gallery,
+  title,
+  lang = 'id',
+}: ProjectGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const activeItem = gallery[selectedIndex] || gallery[0];
+  const safeIndex = gallery.length > 0 ? selectedIndex % gallery.length : 0;
+  const activeItem = gallery[safeIndex];
 
   const handlePrev = useCallback(() => {
     setSelectedIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
@@ -29,8 +30,13 @@ export default function ProjectGallery({ gallery, title }: ProjectGalleryProps) 
     setSelectedIndex((prev) => (prev === gallery.length - 1 ? 0 : prev + 1));
   }, [gallery.length]);
 
-  // Keyboard navigation
+  // Keyboard shortcuts strictly active while lightbox is open (prevents hijacking normal page scroll/keys)
   useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') handlePrev();
       if (e.key === 'ArrowRight') handleNext();
@@ -38,125 +44,139 @@ export default function ProjectGallery({ gallery, title }: ProjectGalleryProps) 
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lightboxOpen, handleNext, handlePrev]);
 
-  if (!gallery || gallery.length === 0) {
+  if (!gallery || gallery.length === 0 || !activeItem) {
     return null;
   }
 
+  const counter = `${String(safeIndex + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`;
+
   return (
-    <div className="w-full flex flex-col gap-5">
-      {/* Main Active Screenshot Showcase */}
-      <div className="relative group rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-800/80 bg-zinc-950/70 shadow-2xl">
-        {/* Subtle top crystal line */}
-        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent z-10 pointer-events-none" />
-
-        {/* Main Image Display */}
+    <div className="w-full flex flex-col gap-4">
+      {/* Main Active Screenshot Frame — sibling interactive controls, zero nested buttons */}
+      <div className="relative group rounded-2xl overflow-hidden border border-[#93c5fd]/20 bg-[#050d1a] shadow-[0_28px_64px_-24px_rgba(2,6,16,0.92)]">
+        {/* Specular top hairline */}
         <div
-          className="relative w-full aspect-[16/10] sm:aspect-[16/9] cursor-zoom-in overflow-hidden bg-zinc-950 flex items-center justify-center"
-          onClick={() => setLightboxOpen(true)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && setLightboxOpen(true)}
-          aria-label={`Perbesar gambar ${selectedIndex + 1}: ${activeItem.alt}`}
-        >
-          <Image
-            src={activeItem.url}
-            alt={activeItem.alt || `${title} screenshot ${selectedIndex + 1}`}
-            fill
-            priority={selectedIndex === 0}
-            className="object-contain sm:object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-          />
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 inset-x-10 h-[1px] z-20 bg-gradient-to-r from-transparent via-[#93c5fd]/45 to-transparent"
+        />
 
-          {/* Gradient Overlay for Controls */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#050d1a]">
+          {/* Dedicated full-frame zoom trigger button */}
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={
+              lang === 'en'
+                ? `Expand screenshot ${safeIndex + 1}: ${activeItem.alt}`
+                : `Perbesar tangkapan layar ${safeIndex + 1}: ${activeItem.alt}`
+            }
+            className="absolute inset-0 z-10 w-full h-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6ea8fe]"
+          >
+            <Image
+              key={activeItem.url}
+              src={activeItem.url}
+              alt={activeItem.alt || `${title} screenshot ${safeIndex + 1}`}
+              fill
+              priority={safeIndex === 0}
+              quality={90}
+              className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 92vw, 1152px"
+            />
+          </button>
 
-          {/* Top Bar inside Preview */}
-          <div className="absolute top-3 sm:top-4 inset-x-3 sm:inset-x-4 flex items-center justify-between z-10 pointer-events-none">
-            <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-zinc-950/80 backdrop-blur-md text-zinc-300 border border-white/10 shadow-lg">
-              {selectedIndex + 1} / {gallery.length}
-            </span>
+          {/* Subtle top-right expand button (sibling, not nested inside main button) */}
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={lang === 'en' ? 'Open fullscreen view' : 'Buka tampilan layar penuh'}
+            className="absolute top-3.5 right-3.5 z-20 inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#081426]/82 hover:bg-[#102442] text-[#d6e3f4] hover:text-white border border-[#93c5fd]/25 hover:border-[#6ea8fe]/60 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#6ea8fe] cursor-pointer shadow-lg"
+          >
+            <Expand className="w-4 h-4" />
+          </button>
 
-            <span className="pointer-events-auto p-2 rounded-full bg-zinc-950/80 backdrop-blur-md text-zinc-300 hover:text-white border border-white/10 shadow-lg transition-transform hover:scale-105">
-              <Maximize2 className="w-4 h-4" />
-            </span>
-          </div>
-
-          {/* Left / Right Arrow Controls */}
+          {/* Prev / Next Navigation Controls (always visible at low opacity on touch, crisp on hover) */}
           {gallery.length > 1 && (
             <>
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePrev();
-                }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-zinc-950/80 backdrop-blur-md text-zinc-300 hover:text-white border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 z-20 cursor-pointer shadow-lg"
-                aria-label="Tangkapan layar sebelumnya"
+                onClick={handlePrev}
+                aria-label={lang === 'en' ? 'Previous screenshot' : 'Tangkapan layar sebelumnya'}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#081426]/82 hover:bg-[#102442] text-[#d6e3f4] hover:text-white border border-[#93c5fd]/25 hover:border-[#6ea8fe]/60 backdrop-blur-md opacity-85 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#6ea8fe] cursor-pointer shadow-lg"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleNext();
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-zinc-950/80 backdrop-blur-md text-zinc-300 hover:text-white border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 z-20 cursor-pointer shadow-lg"
-                aria-label="Tangkapan layar berikutnya"
+                onClick={handleNext}
+                aria-label={lang === 'en' ? 'Next screenshot' : 'Tangkapan layar berikutnya'}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#081426]/82 hover:bg-[#102442] text-[#d6e3f4] hover:text-white border border-[#93c5fd]/25 hover:border-[#6ea8fe]/60 backdrop-blur-md opacity-85 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#6ea8fe] cursor-pointer shadow-lg"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
             </>
           )}
         </div>
+
+        {/* Clean footer strip beneath screenshot: active caption & tabular slide counter */}
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 bg-[#0a182e]/95 border-t border-[#93c5fd]/14 text-xs">
+          <p className="text-[#b8cae2] truncate">
+            {activeItem.caption || activeItem.alt}
+          </p>
+          <span className="font-mono tabular-nums text-[#6ea8fe] font-medium shrink-0">
+            {counter}
+          </span>
+        </div>
       </div>
 
-      {/* Thumbnails Row */}
+      {/* Clean Thumbnail Switcher Rail (no text stamped over tiny screenshots) */}
       {gallery.length > 1 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
-            {gallery.map((item, idx) => {
-              const isActive = selectedIndex === idx;
-              return (
-                <button
-                  key={item.id || idx}
-                  type="button"
-                  onClick={() => setSelectedIndex(idx)}
-                  className={`group relative aspect-[16/10] rounded-xl overflow-hidden border text-left transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'border-indigo-500 ring-2 ring-indigo-500/30 scale-[1.02] shadow-lg shadow-indigo-500/10'
-                      : 'border-zinc-800/80 hover:border-zinc-700 bg-zinc-950 opacity-70 hover:opacity-100'
-                  }`}
-                  aria-label={`Pilih tangkapan layar ${idx + 1}: ${item.alt}`}
-                >
-                  <Image
-                    src={item.url}
-                    alt={item.alt}
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 768px) 50vw, 20vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-1.5 left-2 right-2">
-                    <span className="text-[10px] font-mono text-white/90 line-clamp-1">
-                      {idx + 1}. {item.alt.split('-')[0].trim()}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <div
+          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3"
+          role="group"
+          aria-label={lang === 'en' ? 'Gallery thumbnails' : 'Pilihan tangkapan layar'}
+        >
+          {gallery.map((item, idx) => {
+            const isActive = safeIndex === idx;
+            return (
+              <button
+                key={item.id || idx}
+                type="button"
+                onClick={() => setSelectedIndex(idx)}
+                aria-pressed={isActive}
+                aria-label={`${idx + 1}. ${item.alt}`}
+                className={`group/thumb relative aspect-[16/10] rounded-xl overflow-hidden border transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6ea8fe] ${
+                  isActive
+                    ? 'border-[#6ea8fe] ring-2 ring-[#6ea8fe]/28 opacity-100 shadow-[0_8px_22px_-8px_rgba(110,168,254,0.45)]'
+                    : 'border-[#93c5fd]/16 hover:border-[#93c5fd]/45 bg-[#050d1a] opacity-60 hover:opacity-95'
+                }`}
+              >
+                <Image
+                  src={item.url}
+                  alt={item.alt}
+                  fill
+                  className="object-cover object-top transition-transform duration-300 group-hover/thumb:scale-[1.03]"
+                  sizes="(max-width: 768px) 33vw, 20vw"
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      {/* Lightbox Fullscreen Modal */}
+      {/* Fullscreen Lightbox Modal */}
       {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-xl animate-in fade-in duration-200"
+          aria-label={activeItem.alt || title}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#040b16]/95 backdrop-blur-xl"
           onClick={() => setLightboxOpen(false)}
         >
           <div
@@ -164,26 +184,28 @@ export default function ProjectGallery({ gallery, title }: ProjectGalleryProps) 
             onClick={(e) => e.stopPropagation()}
           >
             {/* Lightbox Header */}
-            <div className="w-full flex items-center justify-between pb-3 text-zinc-400">
-              <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-full text-xs font-mono bg-zinc-800 text-zinc-300">
-                  {selectedIndex + 1} / {gallery.length}
+            <div className="w-full flex items-center justify-between gap-4 pb-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="px-2.5 py-1 rounded-full text-xs font-mono tabular-nums bg-[#0d1d35] text-[#6ea8fe] border border-[#93c5fd]/20 shrink-0">
+                  {counter}
                 </span>
-                <span className="text-sm font-semibold text-white">{activeItem.alt}</span>
+                <span className="text-sm font-medium text-[#f1f5fa] truncate">
+                  {activeItem.alt}
+                </span>
               </div>
 
               <button
                 type="button"
                 onClick={() => setLightboxOpen(false)}
-                className="p-2 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                aria-label="Tutup pratinjau"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0d1d35] hover:bg-[#13294b] text-[#d6e3f4] hover:text-white border border-[#93c5fd]/25 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+                aria-label={lang === 'en' ? 'Close fullscreen preview' : 'Tutup tampilan layar penuh'}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Lightbox Main Image */}
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[75vh] rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 flex items-center justify-center">
+            {/* Lightbox Image Stage */}
+            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[76vh] rounded-2xl overflow-hidden border border-[#93c5fd]/20 bg-[#050d1a]">
               <Image
                 src={activeItem.url}
                 alt={activeItem.alt}
@@ -197,34 +219,27 @@ export default function ProjectGallery({ gallery, title }: ProjectGalleryProps) 
                 <>
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handlePrev();
-                    }}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-zinc-900/90 text-white hover:bg-zinc-800 border border-zinc-700 transition-transform hover:scale-110 cursor-pointer shadow-xl"
-                    aria-label="Sebelumnya"
+                    onClick={handlePrev}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#081426]/90 text-white hover:bg-[#13294b] border border-[#93c5fd]/30 transition-all active:scale-95 cursor-pointer shadow-xl focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+                    aria-label={lang === 'en' ? 'Previous screenshot' : 'Sebelumnya'}
                   >
-                    <ChevronLeft className="w-6 h-6" />
+                    <ChevronLeft className="w-5 h-5" />
                   </button>
 
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleNext();
-                    }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-zinc-900/90 text-white hover:bg-zinc-800 border border-zinc-700 transition-transform hover:scale-110 cursor-pointer shadow-xl"
-                    aria-label="Berikutnya"
+                    onClick={handleNext}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#081426]/90 text-white hover:bg-[#13294b] border border-[#93c5fd]/30 transition-all active:scale-95 cursor-pointer shadow-xl focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+                    aria-label={lang === 'en' ? 'Next screenshot' : 'Berikutnya'}
                   >
-                    <ChevronRight className="w-6 h-6" />
+                    <ChevronRight className="w-5 h-5" />
                   </button>
                 </>
               )}
             </div>
 
-            {/* Lightbox Caption */}
             {activeItem.caption && (
-              <p className="mt-3 text-sm text-zinc-400 text-center max-w-3xl">
+              <p className="mt-3.5 text-sm text-[#a5b8d4] text-center max-w-3xl leading-relaxed">
                 {activeItem.caption}
               </p>
             )}

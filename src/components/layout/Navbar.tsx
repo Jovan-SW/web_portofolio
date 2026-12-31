@@ -107,16 +107,16 @@ export default function Navbar() {
     <header
       aria-hidden={!showNavbar}
       inert={!showNavbar}
-      className={`fixed top-4 sm:top-6 inset-x-0 mx-auto z-50 max-w-6xl px-4 sm:px-8 pointer-events-none transition-all duration-300 ${
-        showNavbar ? 'translate-y-0 opacity-100' : '-translate-y-24 opacity-0'
+      className={`fixed top-4 sm:top-6 inset-x-0 mx-auto z-50 max-w-6xl px-4 sm:px-8 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        showNavbar ? 'translate-y-0 opacity-100' : '-translate-y-16 opacity-0'
       }`}
     >
       <nav
         aria-label="Main Navigation"
         className={`${showNavbar ? 'pointer-events-auto' : 'pointer-events-none'} relative w-full flex items-center justify-between px-5 sm:px-8 py-3 sm:py-3.5 rounded-xl transition-all duration-300 ease-out border ${
           isScrolled
-            ? 'bg-zinc-950/95 backdrop-blur-2xl border-zinc-800/90 shadow-[0_14px_40px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]'
-            : 'bg-zinc-950/85 backdrop-blur-xl border-zinc-800/80 shadow-[0_10px_35px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)]'
+            ? 'bg-[#081426]/92 backdrop-blur-2xl border-[#93c5fd]/20 shadow-[0_14px_40px_rgba(2,6,16,0.8),inset_0_1px_0_rgba(224,242,254,0.12)]'
+            : 'bg-[#081426]/84 backdrop-blur-xl border-[#93c5fd]/16 shadow-[0_10px_35px_rgba(2,6,16,0.65),inset_0_1px_0_rgba(224,242,254,0.1)]'
         }`}
       >
         {/* Subtle top crystal glare highlight line */}
@@ -160,7 +160,7 @@ export default function Navbar() {
                   {hoveredTab === item.id && isMounted && (
                     <motion.span
                       layoutId="navbar-hover-glow"
-                      className="absolute inset-0 rounded-lg bg-zinc-800/80 backdrop-blur-sm"
+                      className="absolute inset-0 rounded-lg bg-[#13294b]/85 backdrop-blur-sm"
                       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                     />
                   )}
@@ -169,7 +169,7 @@ export default function Navbar() {
                   {isActive && !hoveredTab && isMounted && (
                     <motion.span
                       layoutId="navbar-active-box"
-                      className="absolute inset-0 rounded-lg bg-zinc-800/60"
+                      className="absolute inset-0 rounded-lg bg-[#102442]/80 border border-[#93c5fd]/16"
                       transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                     />
                   )}
@@ -181,14 +181,14 @@ export default function Navbar() {
           </div>
 
           {/* Language Switcher Pill (Desktop) */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-900/90 border border-zinc-700/60 backdrop-blur-md shadow-inner">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0d1d35]/95 border border-[#93c5fd]/20 backdrop-blur-md shadow-inner">
             <button
               type="button"
               onClick={() => setLang('id')}
               className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold transition-all cursor-pointer ${
                 lang === 'id'
-                  ? 'bg-zinc-100 text-zinc-950 shadow-sm'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#6ea8fe] text-[#081426] shadow-sm'
+                  : 'text-[#93a7c4] hover:text-white'
               }`}
               title="Ganti ke Bahasa Indonesia"
               aria-label="Bahasa Indonesia"
@@ -200,8 +200,8 @@ export default function Navbar() {
               onClick={() => setLang('en')}
               className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold transition-all cursor-pointer ${
                 lang === 'en'
-                  ? 'bg-zinc-100 text-zinc-950 shadow-sm'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#6ea8fe] text-[#081426] shadow-sm'
+                  : 'text-[#93a7c4] hover:text-white'
               }`}
               title="Switch to English"
               aria-label="English Language"
@@ -214,11 +214,11 @@ export default function Navbar() {
         {/* Mobile Actions: Language Switcher & Hamburger Toggle */}
         <div className="md:hidden flex items-center gap-2">
           {/* Compact Language Toggle for Mobile Bar */}
-          <div className="flex items-center p-0.5 rounded-lg bg-zinc-900/90 border border-zinc-800">
+          <div className="flex items-center p-0.5 rounded-lg bg-[#0d1d35]/95 border border-[#93c5fd]/20">
             <button
               type="button"
               onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
-              className="px-2 py-1 rounded text-xs font-mono font-bold text-zinc-200 hover:text-white"
+              className="px-2 py-1 rounded text-xs font-mono font-bold text-[#f1f5fa] hover:text-white"
               title="Ganti Bahasa / Switch Language"
             >
               {lang.toUpperCase()}
@@ -228,7 +228,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-lg border border-zinc-800 bg-zinc-900/90 hover:bg-zinc-800 text-zinc-200 hover:text-white transition-all active:scale-95 focus:outline-none cursor-pointer"
+            className="p-2 rounded-lg border border-[#93c5fd]/20 bg-[#0d1d35]/95 hover:bg-[#13294b] text-[#f1f5fa] hover:text-white transition-all active:scale-95 focus:outline-none cursor-pointer"
             aria-label={mobileOpen ? 'Tutup Menu' : 'Buka Menu'}
             aria-expanded={mobileOpen}
           >
@@ -237,7 +237,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Dropdown Sheet - Clean Dark Rectangular Crystal Box */}
+      {/* Mobile Dropdown Sheet - Deep Midnight Navy Crystal Box */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -245,7 +245,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden pointer-events-auto mt-2 p-3 rounded-xl bg-zinc-950/95 backdrop-blur-2xl border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col gap-1.5"
+            className="md:hidden pointer-events-auto mt-2 p-3 rounded-xl bg-[#081426]/95 backdrop-blur-2xl border border-[#93c5fd]/20 shadow-[0_20px_50px_rgba(2,6,16,0.85),inset_0_1px_0_rgba(224,242,254,0.1)] flex flex-col gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -257,8 +257,8 @@ export default function Navbar() {
                   style={{ fontFamily: 'var(--font-satoshi), Satoshi, sans-serif' }}
                   className={`flex items-center justify-between px-4 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all active:scale-[0.98] ${
                     isActive
-                      ? 'bg-zinc-800/90 text-white'
-                      : 'text-zinc-300 hover:text-white hover:bg-zinc-900/60'
+                      ? 'bg-[#13294b]/90 text-white'
+                      : 'text-slate-300 hover:text-white hover:bg-[#0f203a]/80'
                   }`}
                 >
                   <span>{t(item.key)}</span>
@@ -267,17 +267,17 @@ export default function Navbar() {
             })}
 
             {/* Mobile Language Selector inside drawer */}
-            <div className="pt-2 mt-1 border-t border-zinc-800/80 flex items-center justify-between px-3 py-1.5">
-              <span className="text-xs font-medium text-zinc-400 flex items-center gap-1.5">
+            <div className="pt-2 mt-1 border-t border-[#93c5fd]/15 flex items-center justify-between px-3 py-1.5">
+              <span className="text-xs font-medium text-[#93a7c4] flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5" />
                 <span>{lang === 'id' ? 'Pilihan Bahasa' : 'Language Choice'}</span>
               </span>
-              <div className="flex items-center gap-1 p-0.5 rounded-lg bg-zinc-900 border border-zinc-700/60">
+              <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#0d1d35] border border-[#93c5fd]/20">
                 <button
                   type="button"
                   onClick={() => setLang('id')}
                   className={`px-2.5 py-1 rounded text-xs font-mono font-bold ${
-                    lang === 'id' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400'
+                    lang === 'id' ? 'bg-[#6ea8fe] text-[#081426]' : 'text-[#93a7c4]'
                   }`}
                 >
                   ID
@@ -286,7 +286,7 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setLang('en')}
                   className={`px-2.5 py-1 rounded text-xs font-mono font-bold ${
-                    lang === 'en' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400'
+                    lang === 'en' ? 'bg-[#6ea8fe] text-[#081426]' : 'text-[#93a7c4]'
                   }`}
                 >
                   EN

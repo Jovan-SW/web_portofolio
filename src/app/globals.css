@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #1e3a8a;
-  --foreground: #f4f4f5;
+  --background: #081426;
+  --foreground: #f1f5fa;
   --font-satoshi: 'Satoshi', system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-serif), 'Newsreader', 'Lora', 'Charter', 'Source Serif Pro', 'Iowan Old Style', 'Georgia', serif;
 }
@@ -43,22 +43,22 @@ body {
   }
 }
 
-/* Custom modern scrollbar */
+/* Custom modern scrollbar matching Deep Midnight Navy */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090a0f;
+  background: #050d1a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #1d3557;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #2f5487;
 }
 
 /* Cyber Monolith Cave Floating Island Animations */

@@ -72,8 +72,8 @@ export const translations = {
     en: 'Technical Journey',
   },
   'about.description': {
-    id: 'Perjalanan rekayasa perangkat lunak saya bermula dari pemahaman mendasar mengenai arsitektur jaringan dan komunikasi peladen, yang kemudian berkembang menjadi spesialisasi dalam pengembangan sistem web full-stack. Berangkat dari perancangan sistem interaktif berbasis konsumsi data hingga pembangunan platform niaga elektronik dengan alur transaksi terintegrasi, fokus rekayasa saya terpusat pada ekosistem Next.js, TypeScript, dan PostgreSQL. Pendekatan kerja saya menitikberatkan pada struktur arsitektur yang modular, kepatuhan pengetikan kode yang ketat, serta penjaminan keamanan data tingkat lanjut demi menghadirkan solusi digital yang andal dan berkinerja tinggi.',
-    en: 'My software engineering journey began with foundational insights into network architecture and server communication, which evolved into a specialization in full-stack web engineering. From architecting data-driven interactive systems to building e-commerce platforms with integrated transaction workflows, my engineering focus centers on Next.js, TypeScript, and PostgreSQL. My methodology emphasizes modular architectural patterns, strict static type enforcement, and robust data security to deliver dependable, high-performance digital solutions.',
+    id: 'Berawal dari arsitektur jaringan dan backend, kini saya merancang sistem web, aplikasi, serta AI integration secara end-to-end untuk kebutuhan bisnis yang kompleks. Berfokus pada Next.js, TypeScript, Laravel, FastAPI, dan PostgreSQL, saya menerjemahkan alur operasional rumit menjadi produk yang cepat, aman, dan siap tumbuh di skala produksi.',
+    en: 'Starting from network architecture and backend systems, I now engineer end-to-end web, app, and AI integration platforms built for complex business operations. Working across Next.js, TypeScript, Laravel, FastAPI, and PostgreSQL, I turn intricate workflows into fast, secure software ready for production scale.',
   },
   'about.photoAlt': {
     id: 'Jovan Sebastian William - Full Stack Developer Indonesia',

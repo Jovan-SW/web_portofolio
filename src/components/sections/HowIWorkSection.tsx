@@ -13,7 +13,7 @@ export default function HowIWorkSection() {
     <section
       id="how-i-work"
       aria-label={lang === 'en' ? 'How I Work Section' : 'Bagian Cara Saya Bekerja'}
-      className="py-12 sm:py-20 md:py-28 relative border-t border-white/10 bg-transparent overflow-hidden"
+      className="py-12 sm:py-20 md:py-28 relative bg-transparent overflow-hidden"
     >
       {/* 3D Glacial Ice Fog Mist Effect on Scroll */}
       <IceMistCanvas />
@@ -29,9 +29,9 @@ export default function HowIWorkSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.15, margin: '-20px 0px -20px 0px' }}
+          viewport={{ once: true, amount: 0.15, margin: '-20px 0px -20px 0px' }}
           variants={caveCardVariants}
-          custom={0.1}
+          custom={0.05}
           className="flex flex-col items-center text-center mb-6 sm:mb-10 md:mb-12"
         >
           <h2
@@ -47,14 +47,13 @@ export default function HowIWorkSection() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.15, margin: '-20px 0px -20px 0px' }}
+            viewport={{ once: true, amount: 0.14, margin: '-20px 0px -20px 0px' }}
             variants={caveCardVariants}
-            custom={0.76}
-            whileHover={{ scale: 1.015 }}
-            className="group relative w-full rounded-xl sm:rounded-2xl md:rounded-3xl p-[1px] bg-gradient-to-b from-white/35 via-white/10 to-transparent hover:from-sky-400/80 hover:via-cyan-400/30 hover:to-transparent transition-colors duration-300"
+            custom={0.12}
+            className="group relative w-full rounded-xl sm:rounded-2xl md:rounded-3xl p-[1px] bg-gradient-to-b from-[#93c5fd]/28 via-[#93c5fd]/10 to-transparent hover:from-[#6ea8fe]/70 hover:via-[#6ea8fe]/25 hover:to-transparent transition-colors duration-300"
           >
-            {/* 3D Clean Transparent Glass Panel Body */}
-            <div className="relative rounded-[calc(0.75rem-1px)] sm:rounded-[calc(1rem-1px)] md:rounded-[calc(1.5rem-1px)] overflow-hidden bg-black/15 hover:bg-black/25 transition-colors duration-300 card-3d-glass border border-white/10 hover:border-sky-400/50 border-b-2 border-b-black/50 p-4 sm:p-7 md:p-10">
+            {/* Midnight Navy Glass Panel Body */}
+            <div className="relative rounded-[calc(0.75rem-1px)] sm:rounded-[calc(1rem-1px)] md:rounded-[calc(1.5rem-1px)] overflow-hidden bg-[#0d1d35]/80 hover:bg-[#102442]/88 transition-colors duration-300 card-3d-glass border border-[#93c5fd]/16 hover:border-[#6ea8fe]/45 border-b-2 border-b-[#040b16]/75 p-4 sm:p-7 md:p-10">
               {/* Specular Top Rim Glint Hairline */}
               <div className="absolute top-0 inset-x-4 sm:inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none z-30 group-hover:via-cyan-200 transition-colors duration-300" />
 
@@ -75,15 +74,15 @@ export default function HowIWorkSection() {
               </div>
 
               {/* 3 Pillars Sub-Panels: Compact di Mobile */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6 md:gap-8 pt-3.5 sm:pt-6 border-t border-white/15">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6 md:gap-8 pt-3.5 sm:pt-6 border-t border-[#93c5fd]/15">
                 {/* Point 1: Komunikasi Tertulis yang Jelas */}
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: false, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   variants={subPanelPopVariants}
-                  custom={0.86}
-                  className="relative p-3.5 sm:p-5 md:p-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-black/25 hover:bg-black/40 border border-white/15 hover:border-sky-400/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] transition-all duration-300 flex flex-col justify-between"
+                  custom={0.12}
+                  className="relative p-3.5 sm:p-5 md:p-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-[#081426]/65 hover:bg-[#0a1930]/85 border border-[#93c5fd]/16 hover:border-[#6ea8fe]/45 shadow-[inset_0_1px_1px_rgba(147,197,253,0.12),0_4px_16px_rgba(2,6,16,0.35)] transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-1.5 sm:space-y-2.5">
                     <h4 className="text-sm sm:text-base md:text-lg font-bold text-white tracking-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
@@ -99,10 +98,10 @@ export default function HowIWorkSection() {
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: false, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   variants={subPanelPopVariants}
-                  custom={0.96}
-                  className="relative p-3.5 sm:p-5 md:p-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-black/25 hover:bg-black/40 border border-white/15 hover:border-sky-400/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] transition-all duration-300 flex flex-col justify-between"
+                  custom={0.18}
+                  className="relative p-3.5 sm:p-5 md:p-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-[#081426]/65 hover:bg-[#0a1930]/85 border border-[#93c5fd]/16 hover:border-[#6ea8fe]/45 shadow-[inset_0_1px_1px_rgba(147,197,253,0.12),0_4px_16px_rgba(2,6,16,0.35)] transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-1.5 sm:space-y-2.5">
                     <h4 className="text-sm sm:text-base md:text-lg font-bold text-white tracking-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
@@ -118,10 +117,10 @@ export default function HowIWorkSection() {
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: false, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   variants={subPanelPopVariants}
-                  custom={1.06}
-                  className="relative p-3.5 sm:p-5 md:p-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-black/25 hover:bg-black/40 border border-white/15 hover:border-sky-400/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_4px_16px_rgba(0,0,0,0.25)] transition-all duration-300 flex flex-col justify-between"
+                  custom={0.24}
+                  className="relative p-3.5 sm:p-5 md:p-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-[#081426]/65 hover:bg-[#0a1930]/85 border border-[#93c5fd]/16 hover:border-[#6ea8fe]/45 shadow-[inset_0_1px_1px_rgba(147,197,253,0.12),0_4px_16px_rgba(2,6,16,0.35)] transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-1.5 sm:space-y-2.5">
                     <h4 className="text-sm sm:text-base md:text-lg font-bold text-white tracking-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">

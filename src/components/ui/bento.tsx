@@ -15,46 +15,51 @@ export interface BentoCardProps {
   badge?: React.ReactNode;
   delay?: number;
   fade?: ('top' | 'bottom')[];
+  variants?: Variants;
   children?: React.ReactNode;
 }
 
-// 3D Cave Pop-In: Muncul murni dari dalam goa ke luar (Center Zoom / Scale-out, tanpa translasi Y dari bawah)
+// Silky editorial settle matching the Hero's [0.16, 1, 0.3, 1] cadence (no jarring elastic bounce)
 export const caveCardVariants: Variants = {
   hidden: {
     opacity: 0,
-    scale: 0.1, // Berada di titik pusat dalam goa
+    y: 22,
+    scale: 0.975,
     transition: {
-      duration: 0.2,
+      duration: 0.25,
       ease: 'easeOut',
     },
   },
   visible: (delay: number = 0) => ({
     opacity: 1,
-    scale: 1, // Melompat keluar langsung ke arah viewer dari dalam goa
+    y: 0,
+    scale: 1,
     transition: {
-      duration: 0.55,
-      delay,
-      ease: [0.34, 1.3, 0.64, 1] as const, // Pop elastis yang cepat dan ringan
+      duration: 0.68,
+      delay: Math.min(delay, 0.26),
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   }),
 };
 
-// Mini Pop-In untuk sub-panel di dalam Cara Kerja (juga murni dari dalam keluar tanpa translasi Y)
+// Refined sub-panel glide for workflow & contact cards
 export const subPanelPopVariants: Variants = {
   hidden: {
     opacity: 0,
-    scale: 0.3,
+    y: 16,
+    scale: 0.98,
     transition: {
       duration: 0.2,
     },
   },
   visible: (delay: number = 0) => ({
     opacity: 1,
+    y: 0,
     scale: 1,
     transition: {
-      duration: 0.45,
-      delay,
-      ease: [0.34, 1.25, 0.64, 1] as const,
+      duration: 0.58,
+      delay: Math.min(delay, 0.28),
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   }),
 };
@@ -70,34 +75,36 @@ export function BentoCard({
   badge,
   delay = 0,
   fade = ['bottom'],
+  variants,
   children,
 }: BentoCardProps) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.15, margin: '-20px 0px -20px 0px' }}
-      variants={caveCardVariants}
+      viewport={{ once: true, amount: 0.14, margin: '-20px 0px -20px 0px' }}
+      variants={variants ?? caveCardVariants}
       custom={delay}
-      whileHover={{ scale: 1.015 }}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       data-dark={dark ? 'true' : undefined}
       className={clsx(
         'group relative flex flex-col justify-between',
         'rounded-xl sm:rounded-2xl md:rounded-3xl p-[1px]',
-        // 3D Transparan Glass Outer Bevel
-        'bg-gradient-to-b from-white/35 via-white/10 to-transparent',
-        'hover:from-sky-400/80 hover:via-cyan-400/30 hover:to-transparent',
+        // Midnight-navy sapphire glass rim matching Hero aesthetic
+        'bg-gradient-to-b from-[#93c5fd]/28 via-[#93c5fd]/10 to-transparent',
+        'hover:from-[#6ea8fe]/70 hover:via-[#6ea8fe]/25 hover:to-transparent',
         'transition-colors duration-300',
         className
       )}
     >
-      {/* 3D Clean Transparent Glass Card Body */}
+      {/* Midnight Navy Glass Card Body */}
       <div
         className={clsx(
           'relative flex-1 flex flex-col justify-between overflow-hidden',
           'rounded-[calc(0.75rem-1px)] sm:rounded-[calc(1rem-1px)] md:rounded-[calc(1.5rem-1px)]',
-          'bg-black/15 hover:bg-black/25 transition-colors duration-300 card-3d-glass',
-          'border border-white/10 hover:border-sky-400/50 border-b-2 border-b-black/50 h-full'
+          'bg-[#0d1d35]/78 hover:bg-[#102442]/88 transition-colors duration-300 card-3d-glass',
+          'border border-[#93c5fd]/15 hover:border-[#6ea8fe]/45 border-b-2 border-b-[#040b16]/75 h-full'
         )}
       >
         {/* Specular Top Rim Glint Hairline */}

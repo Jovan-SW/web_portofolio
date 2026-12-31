@@ -242,7 +242,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-label="Contact Section"
-      className="py-16 sm:py-24 md:py-32 relative border-t border-white/10 bg-transparent overflow-hidden"
+      className="py-16 sm:py-24 md:py-32 relative bg-transparent overflow-hidden"
     >
       {/* 3D Glacial Ice Fog Mist Effect on Scroll */}
       <IceMistCanvas />
@@ -254,7 +254,7 @@ export default function ContactSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.15, margin: '-20px 0px -20px 0px' }}
+          viewport={{ once: true, amount: 0.14, margin: '-20px 0px -20px 0px' }}
           variants={caveCardVariants}
           custom={0.1}
           className="mb-8 sm:mb-12"
@@ -280,13 +280,13 @@ export default function ContactSection() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.14 }}
               variants={subPanelPopVariants}
               custom={0.2}
-              className="p-6 sm:p-7 rounded-2xl bg-[#0b0f19] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
+              className="p-6 sm:p-7 rounded-2xl bg-[#0d1d35]/90 border border-[#93c5fd]/16 shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
             >
               <h3
-                className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight mb-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+                className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
                 style={{ fontFamily: 'var(--font-satoshi), Satoshi, sans-serif' }}
               >
                 {t('contact.heading1')}
@@ -295,22 +295,19 @@ export default function ContactSection() {
                   {t('contact.heading2')}
                 </span>
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-serif-contemporary">
-                {t('contact.subheading')}
-              </p>
             </motion.div>
 
             {/* Direct Email Card */}
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.14 }}
               variants={subPanelPopVariants}
               custom={0.26}
-              className="p-5 sm:p-6 rounded-2xl bg-[#0b0f19] border border-white/10 hover:border-sky-400/50 transition-all duration-300 group/email shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
+              className="p-5 sm:p-6 rounded-2xl bg-[#0d1d35]/90 border border-[#93c5fd]/16 hover:border-sky-400/50 transition-all duration-300 group/email shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
             >
               <div className="flex items-center gap-3.5 mb-3.5">
-                <div className="w-12 h-12 rounded-xl bg-[#111726] border border-sky-400/40 flex items-center justify-center text-sky-300 group-hover/email:text-cyan-200 group-hover/email:border-sky-400 transition-colors shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+                <div className="w-12 h-12 rounded-xl bg-[#102442] border border-sky-400/40 flex items-center justify-center text-sky-300 group-hover/email:text-cyan-200 group-hover/email:border-sky-400 transition-colors shadow-[0_0_15px_rgba(56,189,248,0.2)]">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
@@ -330,7 +327,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#131b2e] hover:bg-[#1a253e] text-slate-200 hover:text-white border border-white/10 hover:border-sky-400/40 transition-all cursor-pointer active:scale-95"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#12284a] hover:bg-[#19355e] text-slate-200 hover:text-white border border-white/10 hover:border-sky-400/40 transition-all cursor-pointer active:scale-95"
                 >
                   {copied ? (
                     <>
@@ -361,13 +358,13 @@ export default function ContactSection() {
               <motion.a
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.14 }}
                 variants={subPanelPopVariants}
                 custom={0.32}
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#0b0f19] border border-white/10 hover:border-[#0A66C2]/60 hover:shadow-[0_0_25px_rgba(10,102,194,0.25)] transition-all duration-300 group/li flex flex-col justify-between shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
+                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#0d1d35]/90 border border-[#93c5fd]/16 hover:border-[#0A66C2]/60 hover:shadow-[0_0_25px_rgba(10,102,194,0.25)] transition-all duration-300 group/li flex flex-col justify-between shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2.5 sm:mb-3.5">
@@ -400,13 +397,13 @@ export default function ContactSection() {
               <motion.a
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.14 }}
                 variants={subPanelPopVariants}
                 custom={0.38}
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#0b0f19] border border-white/10 hover:border-slate-300/60 hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] transition-all duration-300 group/gh flex flex-col justify-between shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
+                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#0d1d35]/90 border border-[#93c5fd]/16 hover:border-slate-300/60 hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] transition-all duration-300 group/gh flex flex-col justify-between shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2.5 sm:mb-3.5">
@@ -442,10 +439,10 @@ export default function ContactSection() {
               <motion.div
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.14 }}
                 variants={subPanelPopVariants}
                 custom={0.44}
-                className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#0b0f19] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex flex-col justify-between"
+                className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#0d1d35]/90 border border-[#93c5fd]/16 shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
@@ -468,10 +465,10 @@ export default function ContactSection() {
               <motion.div
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.14 }}
                 variants={subPanelPopVariants}
                 custom={0.5}
-                className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#0b0f19] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex flex-col justify-between"
+                className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#0d1d35]/90 border border-[#93c5fd]/16 shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
@@ -497,13 +494,13 @@ export default function ContactSection() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.14 }}
             variants={caveCardVariants}
             custom={0.25}
             className="lg:col-span-7 group relative w-full rounded-2xl sm:rounded-3xl p-[1px] bg-gradient-to-b from-white/35 via-white/10 to-transparent hover:from-sky-400/80 hover:via-cyan-400/30 transition-colors duration-500"
           >
             {/* Solid Non-Transparent 3D Form Card Body */}
-            <div className="relative rounded-[calc(1rem-1px)] sm:rounded-[calc(1.5rem-1px)] overflow-hidden bg-[#0b0f19] border border-white/10 hover:border-sky-400/50 border-b-2 border-b-black/80 p-6 sm:p-9 md:p-10 shadow-[0_15px_45px_rgba(0,0,0,0.7)]">
+            <div className="relative rounded-[calc(1rem-1px)] sm:rounded-[calc(1.5rem-1px)] overflow-hidden bg-[#0d1d35]/90 border border-[#93c5fd]/16 hover:border-sky-400/50 border-b-2 border-b-black/80 p-6 sm:p-9 md:p-10 shadow-[0_15px_45px_rgba(0,0,0,0.7)]">
               {/* Specular Top Rim Glint Hairline */}
               <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none z-30 group-hover:via-cyan-200 transition-colors duration-300" />
 
@@ -527,9 +524,6 @@ export default function ContactSection() {
                 >
                   {t('contact.formTitle')}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-2 font-serif-contemporary">
-                  {t('contact.formSubtitle')}
-                </p>
               </div>
 
               {/* Form Content / Success State */}
@@ -559,7 +553,7 @@ export default function ContactSection() {
                     <button
                       type="button"
                       onClick={resetFormState}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#131b2e] hover:bg-[#1a253e] text-white border border-white/15 hover:border-sky-400/50 transition-all cursor-pointer shadow-md mt-4 active:scale-95"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#12284a] hover:bg-[#19355e] text-white border border-white/15 hover:border-sky-400/50 transition-all cursor-pointer shadow-md mt-4 active:scale-95"
                     >
                       <RefreshCw className="w-3.5 h-3.5 text-sky-400" />
                       <span>{t('contact.sendAnother')}</span>
@@ -625,7 +619,7 @@ export default function ContactSection() {
                             value={formData.name}
                             onChange={handleInputChange}
                             placeholder={t('contact.namePlaceholder')}
-                            className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#111726] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all ${
+                            className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#102442] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all ${
                               fieldErrors.name
                                 ? 'border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/40'
                                 : 'border-white/15 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 hover:border-white/25'
@@ -660,7 +654,7 @@ export default function ContactSection() {
                             value={formData.email}
                             onChange={handleInputChange}
                             placeholder={t('contact.emailPlaceholder')}
-                            className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#111726] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all ${
+                            className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#102442] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all ${
                               fieldErrors.email
                                 ? 'border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/40'
                                 : 'border-white/15 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 hover:border-white/25'
@@ -695,7 +689,7 @@ export default function ContactSection() {
                           value={formData.whatsapp}
                           onChange={handleInputChange}
                           placeholder={t('contact.whatsappPlaceholder')}
-                          className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#111726] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all ${
+                          className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#102442] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all ${
                             fieldErrors.whatsapp
                               ? 'border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/40'
                               : 'border-white/15 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 hover:border-white/25'
@@ -736,7 +730,7 @@ export default function ContactSection() {
                           onChange={handleInputChange}
                           maxLength={3000}
                           placeholder={t('contact.messagePlaceholder')}
-                          className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#111726] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all resize-y ${
+                          className={`w-full pl-10 pr-3.5 py-3 rounded-xl bg-[#102442] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-all resize-y ${
                             fieldErrors.message
                               ? 'border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/40'
                               : 'border-white/15 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 hover:border-white/25'

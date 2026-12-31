@@ -44,7 +44,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#09090b',
+  themeColor: '#081426',
   width: 'device-width',
   initialScale: 1,
 };
@@ -129,7 +129,7 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=satoshi@900,800,700,600,500,400&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-blue-900 text-zinc-100">
+      <body className="min-h-full flex flex-col bg-[#081426] text-[#f1f5fa]">
         <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>
       </body>

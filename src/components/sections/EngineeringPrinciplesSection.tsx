@@ -13,7 +13,7 @@ export default function EngineeringPrinciplesSection() {
     <section
       id="principles"
       aria-label={lang === 'en' ? 'Engineering Principles Section' : 'Bagian Prinsip Rekayasa'}
-      className="py-12 sm:py-20 md:py-28 relative border-t border-white/10 bg-transparent overflow-hidden"
+      className="py-12 sm:py-20 md:py-28 relative bg-transparent overflow-hidden"
     >
       {/* 3D Glacial Ice Fog Mist Effect on Scroll */}
       <IceMistCanvas />
@@ -28,9 +28,9 @@ export default function EngineeringPrinciplesSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.15, margin: '-20px 0px -20px 0px' }}
+          viewport={{ once: true, amount: 0.15, margin: '-20px 0px -20px 0px' }}
           variants={caveCardVariants}
-          custom={0.1}
+          custom={0.05}
           className="flex flex-col items-center text-center mb-6 sm:mb-10 md:mb-12"
         >
           <h2
@@ -43,55 +43,71 @@ export default function EngineeringPrinciplesSection() {
 
         {/* Format 2x2: 2 Kotak Atas & 2 Kotak Bawah */}
         <div className="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8 items-stretch">
-          {/* Card 3: Keamanan Berlapis pada Tingkat Basis Data */}
+          {/* Card 1: Zero-Trust & Database-Level Security */}
           <BentoCard
-            eyebrow="Database Security"
-            title={lang === 'en' ? 'Multi-Layered Database-Level Security' : 'Keamanan Berlapis pada Tingkat Basis Data'}
+            eyebrow="Zero-Trust · Data Security"
+            title={
+              lang === 'en'
+                ? 'Zero-Trust Database-Level Security'
+                : 'Keamanan Berlapis di Lapisan Data'
+            }
             description={
               lang === 'en'
-                ? 'Data validation must never rely solely on user interface logic. I implement data isolation and row-level access control policies (Row-Level Security) directly at the database layer to ensure every data entity is absolutely protected from unauthorized access.'
-                : 'Validasi data tidak boleh hanya bergantung pada logika antarmuka pengguna. Saya menerapkan isolasi data dan kebijakan kontrol akses berbasis baris (Row-Level Security) langsung pada lapisan basis data untuk memastikan setiap entitas data terlindungi secara absolut dari akses yang tidak terotorisasi.'
+                ? 'Validation never stops at the UI. I enforce zero-trust security through tenant isolation, RBAC, strict server validation, and database-level Row-Level Security (RLS) so every data entity stays protected against unauthorized access and leaks.'
+                : 'Validasi tidak pernah berhenti di UI. Saya menerapkan prinsip zero-trust lewat isolasi tenant, RBAC, validasi server ketat, dan Row-Level Security (RLS) langsung di lapisan basis data agar setiap entitas kebal terhadap akses ilegal dan kebocoran data.'
             }
-            delay={0.28}
+            delay={0.04}
             className="h-full flex flex-col justify-between"
           />
 
-          {/* Card 4: Kepastian Tipe Data Menyeluruh */}
+          {/* Card 2: End-to-End Type Safety & Contracts */}
           <BentoCard
-            eyebrow="Type Safety"
-            title={lang === 'en' ? 'End-to-End Type Safety' : 'Kepastian Tipe Data Menyeluruh (End-to-End Type Safety)'}
+            eyebrow="Contracts · Type Safety"
+            title={
+              lang === 'en'
+                ? 'End-to-End Type Safety & Contracts'
+                : 'Kepastian Tipe & Kontrak End-to-End'
+            }
             description={
               lang === 'en'
-                ? 'I eliminate potential system failures during runtime (runtime errors) through seamless static type synchronization spanning database schemas, data transmission protocols, to visual components. This consistency guarantees code stability and long-term maintainability.'
-                : 'Saya mengeliminasi potensi kegagalan sistem saat aplikasi berjalan (runtime error) melalui sinkronisasi tipe data statis yang terhubung tanpa putus, mulai dari skema basis data, protokol transmisi data, hingga komponen visual. Konsistensi ini menjamin stabilitas kode dan kemudahan pemeliharaan jangka panjang.'
+                ? 'Runtime failures are eliminated at compile time through unbroken static typing from PostgreSQL schemas and validated API contracts to UI components—enabling safe refactoring, cross-team velocity, and long-term maintainability.'
+                : 'Runtime error ditekan sejak waktu kompilasi lewat sinkronisasi tipe statis tanpa putus dari skema PostgreSQL, kontrak API tervalidasi, hingga komponen UI—menjamin refactoring aman, kolaborasi tim lintas skala, dan maintainability jangka panjang.'
             }
-            delay={0.40}
+            delay={0.1}
             className="h-full flex flex-col justify-between"
           />
 
-          {/* Card 5: Arsitektur Berorientasi Latensi Rendah */}
+          {/* Card 3: Low-Latency Scalable Architecture */}
           <BentoCard
-            eyebrow="Latency & Performance"
-            title={lang === 'en' ? 'Low-Latency Oriented Architecture' : 'Arsitektur Berorientasi Latensi Rendah'}
+            eyebrow="Scale · Low Latency"
+            title={
+              lang === 'en'
+                ? 'Low-Latency Scalable Architecture'
+                : 'Arsitektur Latensi Rendah & Skalabel'
+            }
             description={
               lang === 'en'
-                ? 'System efficiency is achieved through the calculated distribution of computational load between server-side processing and client-side browser interaction. My engineering focus is directed toward data query efficiency, minimizing bundle file sizes, and accelerating page load times to maintain the reliability of the user experience.'
-                : 'Efisiensi sistem dicapai melalui pemilahan beban komputasi yang terukur antara pemrosesan peladen (server-side) dan interaksi peramban (client-side). Fokus rekayasa saya diarahkan pada efisiensi kueri data, minimalisasi ukuran paket berkas, dan percepatan waktu muat halaman demi menjaga keandalan pengalaman pengguna.'
+                ? 'Compute load is split deliberately between server and client, backed by query indexing, targeted caching, and lean bundles—delivering instant page loads, sub-second latency, and steady throughput under high concurrency.'
+                : 'Beban komputasi dipilah presisi antara server dan client, dipadukan dengan optimasi indeks kueri, strategi caching, serta bundle ringan. Hasilnya: waktu muat instan, latensi rendah, dan performa stabil di bawah trafik tinggi.'
             }
-            delay={0.52}
+            delay={0.16}
             className="h-full flex flex-col justify-between"
           />
 
-          {/* Card 6: Integritas Transaksi dan Ketahanan Sistem */}
+          {/* Card 4: Transaction Integrity & System Resilience */}
           <BentoCard
-            eyebrow="Resilience & Integrity"
-            title={lang === 'en' ? 'Transaction Integrity & System Resilience' : 'Integritas Transaksi dan Ketahanan Sistem'}
+            eyebrow="Fault Tolerance · ACID"
+            title={
+              lang === 'en'
+                ? 'Transaction Integrity & System Resilience'
+                : 'Integritas Transaksi & Ketahanan Sistem'
+            }
             description={
               lang === 'en'
-                ? 'Every critical data exchange workflow—especially third-party service integrations and transaction recordings—is designed with anticipation of network failures and edge-case handling. Data state consistency and the prevention of duplication anomalies are absolute priorities in business logic design.'
-                : 'Setiap alur pertukaran data kritis—terutama integrasi layanan pihak ketiga dan pencatatan transaksi—dirancang dengan antisipasi kegagalan jaringan serta penanganan kondisi batas (edge cases). Konsistensi status data dan pencegahan anomali duplikasi merupakan prioritas mutlak dalam perancangan logika bisnis.'
+                ? 'Critical transactions, third-party APIs, and AI pipelines are engineered with atomic ACID writes, idempotency keys, and controlled retries—handling network faults, edge cases, and duplicate anomalies without compromising business data integrity.'
+                : 'Alur transaksi kritis, integrasi API pihak ketiga, dan pipeline AI dirancang dengan transaksi atomik, idempotency key, serta retry terkontrol. Gangguan jaringan, edge case, dan anomali duplikasi tertangani tanpa merusak konsistensi data bisnis.'
             }
-            delay={0.64}
+            delay={0.22}
             className="h-full flex flex-col justify-between"
           />
         </div>
