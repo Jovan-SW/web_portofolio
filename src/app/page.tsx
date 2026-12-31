@@ -10,7 +10,7 @@ import FullPageSceneBackground from '@/components/3d/FullPageSceneBackground';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-indigo-600 selection:text-white relative">
+    <div className="min-h-screen bg-blue-900 text-zinc-100 flex flex-col selection:bg-indigo-600 selection:text-white relative">
       {/* Persistent Full-Page 3D Background */}
       <FullPageSceneBackground />
 

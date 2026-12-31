@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
+import { Figtree, Geist, Geist_Mono, IBM_Plex_Mono, Inter, Newsreader } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import JsonLd from '@/components/seo/JsonLd';
@@ -19,6 +19,27 @@ const newsreader = Newsreader({
   variable: '--font-serif',
   subsets: ['latin'],
   style: ['normal', 'italic'],
+  display: 'swap',
+});
+
+const interDisplay = Inter({
+  variable: '--font-inter',
+  subsets: ['latin'],
+  weight: ['900'],
+  display: 'swap',
+});
+
+const figtreeSans = Figtree({
+  variable: '--font-figtree',
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: '--font-ibm-plex-mono',
+  subsets: ['latin'],
+  weight: ['400'],
   display: 'swap',
 });
 
@@ -98,7 +119,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased dark scroll-smooth`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${interDisplay.variable} ${figtreeSans.variable} ${ibmPlexMono.variable} h-full antialiased dark scroll-smooth`}
     >
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
@@ -108,7 +129,7 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=satoshi@900,800,700,600,500,400&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
+      <body className="min-h-full flex flex-col bg-blue-900 text-zinc-100">
         <JsonLd />
         <LanguageProvider>{children}</LanguageProvider>
       </body>

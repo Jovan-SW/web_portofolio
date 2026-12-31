@@ -28,15 +28,23 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showNavbar, setShowNavbar] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled(y > 20);
+      const heroEl = document.getElementById('home');
+      const threshold = heroEl ? Math.max(heroEl.offsetHeight - 120, 320) : window.innerHeight * 0.8;
+      const shouldShow = y > threshold;
+      setShowNavbar(shouldShow);
+      if (!shouldShow) setMobileOpen(false);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
 
     // IntersectionObserver to sync active section indicator
@@ -70,6 +78,7 @@ export default function Navbar() {
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
       observer.disconnect();
     };
   }, []);
@@ -95,10 +104,16 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-4 sm:top-6 inset-x-0 mx-auto z-50 max-w-6xl px-4 sm:px-8 pointer-events-none transition-all duration-300">
+    <header
+      aria-hidden={!showNavbar}
+      inert={!showNavbar}
+      className={`fixed top-4 sm:top-6 inset-x-0 mx-auto z-50 max-w-6xl px-4 sm:px-8 pointer-events-none transition-all duration-300 ${
+        showNavbar ? 'translate-y-0 opacity-100' : '-translate-y-24 opacity-0'
+      }`}
+    >
       <nav
         aria-label="Main Navigation"
-        className={`pointer-events-auto relative w-full flex items-center justify-between px-5 sm:px-8 py-3 sm:py-3.5 rounded-xl transition-all duration-300 ease-out border ${
+        className={`${showNavbar ? 'pointer-events-auto' : 'pointer-events-none'} relative w-full flex items-center justify-between px-5 sm:px-8 py-3 sm:py-3.5 rounded-xl transition-all duration-300 ease-out border ${
           isScrolled
             ? 'bg-zinc-950/95 backdrop-blur-2xl border-zinc-800/90 shadow-[0_14px_40px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]'
             : 'bg-zinc-950/85 backdrop-blur-xl border-zinc-800/80 shadow-[0_10px_35px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)]'
