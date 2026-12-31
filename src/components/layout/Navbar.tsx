@@ -112,7 +112,7 @@ export default function Navbar() {
       }`}
     >
       <nav
-        aria-label="Main Navigation"
+        aria-label={lang === 'en' ? 'Main Navigation' : 'Navigasi Utama'}
         className={`${showNavbar ? 'pointer-events-auto' : 'pointer-events-none'} relative w-full flex items-center justify-between px-5 sm:px-8 py-3 sm:py-3.5 rounded-xl transition-all duration-300 ease-out border ${
           isScrolled
             ? 'bg-[#081426]/92 backdrop-blur-2xl border-[#93c5fd]/20 shadow-[0_14px_40px_rgba(2,6,16,0.8),inset_0_1px_0_rgba(224,242,254,0.12)]'
@@ -127,7 +127,7 @@ export default function Navbar() {
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
           className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg py-1 px-1 transition-transform active:scale-[0.98] cursor-pointer"
-          aria-label="Jovan Sebastian William - Home"
+          aria-label={lang === 'en' ? 'Jovan Sebastian William - Home' : 'Jovan Sebastian William - Beranda'}
         >
           <span
             className="text-base sm:text-lg font-black tracking-tight bg-gradient-to-r from-sky-400 via-sky-200 to-slate-400 bg-clip-text text-transparent group-hover:from-cyan-300 group-hover:via-white group-hover:to-slate-300 transition-all drop-shadow-[0_2px_10px_rgba(56,189,248,0.25)]"
@@ -229,7 +229,15 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="p-2 rounded-lg border border-[#93c5fd]/20 bg-[#0d1d35]/95 hover:bg-[#13294b] text-[#f1f5fa] hover:text-white transition-all active:scale-95 focus:outline-none cursor-pointer"
-            aria-label={mobileOpen ? 'Tutup Menu' : 'Buka Menu'}
+            aria-label={
+              lang === 'en'
+                ? mobileOpen
+                  ? 'Close Menu'
+                  : 'Open Menu'
+                : mobileOpen
+                  ? 'Tutup Menu'
+                  : 'Buka Menu'
+            }
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}

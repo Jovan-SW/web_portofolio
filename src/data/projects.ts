@@ -2,7 +2,307 @@ import { Project } from '@/types';
 
 export const PROJECTS_DATA: Project[] = [
   // ----------------------------------------------------------------------------
-  // PROYEK 1: JOVIQUE (E-COMMERCE NEXT.JS)
+  // PROYEK 1: JOVIX AI (WEB AI BUSINESS ANALYTICS)
+  // ----------------------------------------------------------------------------
+  {
+    id: 'proj-jovix-ai',
+    title: 'Jovix AI — Web AI Business Analytics',
+    slug: 'jovix-ai-business-analytics',
+    tagline:
+      'Analitik bisnis berbasis AI yang mengubah PDF, CSV, dan Excel menjadi dashboard KPI terverifikasi bukti dan Copilot strategis.',
+    category: 'Full-Stack & AI',
+    subCategories: ['AI & Machine Learning', 'Full-Stack', 'Cloud & DevOps'],
+    status: 'maintained',
+    featured: true,
+    order: 1,
+
+    timeline: {
+      startDate: '2026-12-09',
+      endDate: '2026-12-30',
+      duration: '3 minggu (21 hari)',
+    },
+    publishedAt: '2026-12-30T00:00:00Z',
+    updatedAt: '2026-12-30T00:00:00Z',
+
+    summary:
+      'Mengubah laporan keuangan dan penjualan mentah (PDF, CSV, XLSX) menjadi dashboard KPI berkutipan bukti verbatim. Dibangun di atas Next.js 16 BFF, Python FastAPI AI Engine, dan 24 policy PostgreSQL RLS untuk 8 vertikal industri.',
+    description:
+      'Jovix AI mengubah dokumen operasional mentah—laporan keuangan PDF, ekspor POS CSV, dan Excel—menjadi dashboard KPI terverifikasi bukti serta Jovix Copilot berbasis teks dan suara. Ditujukan bagi founder, UMKM berkembang, dan operator di 8 industri (F&B, Retail, E-Commerce, SaaS, Services, Manufacturing, Healthcare) untuk audit margin, deteksi kebocoran biaya, dan proyeksi skenario instan tanpa tim data maupun setup BI rumit.',
+
+    architectureOverview:
+      'Dua layanan terpisah: Next.js 16 App Router BFF (Neon Auth, private S3 storage, transaksi atomik PostgreSQL dengan 24 policy Force RLS) dan stateless Python FastAPI AI Engine. Ingesti berjalan asinkron via presigned URL 5 menit berproteksi SSRF, 4-Stage Anti-Hallucination Pipeline, dan mesin 37 KPI deterministik; Copilot mengalirkan SSE stream stateful lewat Google Gemini Interactions API dengan sinkronisasi Context Delta.',
+    problemStatement:
+      '1. Rekap Manual & Spreadsheet Rapuh: Data penjualan dan biaya tersebar di PDF, CSV, dan Excel tak seragam; audit manual menyita berjam-jam tiap minggu dan rumus mudah rusak saat struktur kolom berubah.\n2. Kebocoran Margin & Halusinasi AI Generik: Kenaikan omzet kerap menutupi erosi laba (promo tak terkontrol, biaya bengkak, tagihan ganda), sementara LLM generik rentan mengarang angka, salah skala (ribuan vs jutaan), dan keliru menghitung akuntansi.\n3. Dashboard BI Konvensional Pasif: Grafik statis hanya memajang angka lampau tanpa menjelaskan akar penyebab, kutipan halaman PDF asli, maupun simulasi dampak keputusan.\n4. Enterprise BI Butuh Tim Khusus: Platform BI tradisional menuntut data engineer, ETL panjang, dan kurva belajar tinggi sehingga tak praktis bagi founder atau operator.',
+    solution:
+      '1. Ingesti Privat & Ekstraksi 4-Tahap Anti-Halusinasi: File disimpan di bucket privat lalu diproses via triage halaman PDF dan parsing lokal CSV/XLSX. Gemini hanya mengekstrak fakta mentah plus kutipan verbatim dan nomor halaman (Evidence Gate); validasi skala dan 37 KPI dihitung deterministik di Python & TypeScript—nol matematika karangan AI.\n2. Dashboard KPI dengan Provenance & Kontrol Penuh: Tiap metrik menampilkan lencana sumber dan kutipan asli. Baris tak terpetakan (Unmapped Line Item), konflik antar dokumen (Metric Conflict), atau metrik terkunci bisa dipetakan ulang maupun di-override langsung dengan jejak audit.\n3. Copilot Stateful, Simulasi Deterministik & Suara: Tersinkron live ke Context Digest via Gemini Interactions API. Proyeksi 1–12 periode (Conservative, Baseline, Optimistic) dan simulasi What-If dihitung oleh deterministic tools, plus Hybrid Voice Dictation multibahasa tanpa menyimpan rekaman audio.\n4. Workspace 3D Ringan, Terisolasi & Installable: Dashboard 5 tab VisionOS 3D Spatial Layered Glass (8 tema) tanpa WebGL, terisolasi per tenant lewat 24 policy PostgreSQL RLS, dan dapat diinstal sebagai PWA.',
+
+    keyLearnings: [
+      'Pisahkan pemahaman semantik LLM (ekstraksi fakta + kutipan bukti) dari kebenaran numerik (mesin akuntansi deterministik) agar analitik AI bisa diaudit dan bebas halusinasi.',
+      'Isolasi multi-tenant wajib defense-in-depth: Force RLS di engine PostgreSQL, cek magic bytes & zip/XXE bomb saat upload, SSRF host + DNS guard, hingga prompt-injection escaping.',
+      'Keandalan produksi ditentukan oleh failure modes: wakeup retry cold start, model fallback + cooldown tracker, pemulihan stateful chain dari Postgres, batas payload 4 MB, dan header cache ketat.',
+    ],
+
+    challenges: [
+      {
+        title: 'Halusinasi Angka, Salah Skala & Kolisi Pemetaan PDF Heterogen',
+        problem:
+          'PDF bisnis hadir sebagai scan, multi-halaman, format angka ID/internasional, nilai negatif bertanda kurung, skala "ribuan/jutaan", dan tabel multi-periode. Menghitung KPI lewat LLM memicu halusinasi, sedangkan UI pemetaan Unmapped Line Item sempat mengalami kolisi default target antar baris.',
+        solution:
+          'Memisahkan ekstraksi dan kalkulasi dalam 4-Stage Pipeline: triage halaman finansial di Python, Evidence Gate wajib kutipan verbatim dari Gemini, lalu validasi skala, deteksi konflik, dan derivasi 37 KPI deterministik di Python & TypeScript plus penjagaan default-target & mapped badge di UI.',
+        result:
+          'Angka tanpa kutipan ditolak otomatis, file non-finansial diblokir, nol eksplisit aman dari zero-division, dan seluruh skenario dikunci 28 automated unit & regression tests.',
+      },
+      {
+        title: 'Reliabilitas Bridge Serverless (Vercel ↔ Railway/Render), Rate Limit & Copilot Chain',
+        problem:
+          'Container AI Engine rentan cold start (502/503/504), URL env rawan salah format, kuota Gemini (429) bisa penuh tiba-tiba, dan sesi Interactions API bisa kedaluwarsa atau tak sinkron saat angka dashboard diubah mid-session.',
+        solution:
+          'Membangun parser konfigurasi self-healing, wakeup retry otomatis (502/503/504), sequential model fallback chain dengan per-model cooldown tracker (429/503), auto-recovery dari riwayat Postgres, serta injeksi Context Delta otomatis saat metrik berubah.',
+        result:
+          'Ingesti dokumen dan SSE streaming Copilot tetap stabil menembus cold start, rate limit, dan perubahan data real-time tanpa memutus percakapan.',
+      },
+      {
+        title: 'VisionOS 3D Spatial Layered Glass & Maskot SVG 60fps Tanpa WebGL',
+        problem:
+          'Three.js atau React spring per kartu membebani bundle, memicu re-render tiap gerakan kursor, membuat teks blur pada 3D transform bersarang, dan menimbulkan double-tilt saat scrubbing grafik.',
+        solution:
+          'Membuat pointer engine 3D tanpa dependensi (1 delegated listener di root + lazy rAF lerp, 0% idle CPU), normalisasi sudut tilt sesuai lebar kartu, damping otomatis kartu induk (0.35x) & zona grafik (0.25x), pemisahan animasi masuk Framer Motion dari hover 3D CSS, serta kalibrasi origin sendi SVG di GSAP.',
+        result:
+          'Kaca 3D berlapis dan maskot berjalan 60fps di 8 tema, ringan di laptop menengah, aman di perangkat sentuh mobile, dan patuh prefers-reduced-motion.',
+      },
+    ],
+
+    features: [
+      {
+        title: 'Onboarding Studio Multi-Mode & Private Ingestion',
+        description:
+          'Mode Document, Guided, dan Hybrid untuk 8 industri & 5 mata uang (IDR, USD, SGD, MYR, EUR), validasi magic bytes, proteksi zip/XXE bomb, dan live workspace preview.',
+        icon: 'UploadCloud',
+      },
+      {
+        title: '4-Stage Anti-Hallucination & 37-KPI Engine',
+        description:
+          'Triage halaman PDF finansial, wajib kutipan verbatim (Evidence Gate), deteksi skala & kurung negatif, targeted retry, serta kalkulasi 37 KPI deterministik lintas istilah ID–EN.',
+        icon: 'FileCheck2',
+      },
+      {
+        title: '5-Tab VisionOS 3D Spatial Glass Dashboard',
+        description:
+          'Tab Overview, Financials, AI Insights, Data Sources, dan Settings dalam 8 tema dengan Metric Provenance, pemetaan Unmapped Items, dan resolusi Metric Conflict.',
+        icon: 'LayoutDashboard',
+      },
+      {
+        title: 'Jovix Business Copilot & What-If Forecasting',
+        description:
+          'Mode Floating Side-Drawer dan Full Workspace via Gemini Interactions API dengan riwayat persisten, Context Delta, proyeksi 1–12 periode 3 skenario, dan simulasi What-If deterministik.',
+        icon: 'Bot',
+      },
+      {
+        title: 'Ephemeral Voice Dictation & Maskot GSAP 60fps',
+        description:
+          'Dikte suara multibahasa (termasuk campur ID–EN) diproses sementara tanpa menyimpan rekaman audio, dipadukan maskot hiu SVG reaktif kursor dan level mikrofon.',
+        icon: 'Mic',
+      },
+      {
+        title: 'Multi-Tenant RLS Security & Installable PWA',
+        description:
+          'Isolasi 24 policy Force RLS, SSRF host + DNS public-IP guard, prompt-injection escaping, HTTP security headers ketat, dan instalasi PWA offline-ready.',
+        icon: 'ShieldCheck',
+      },
+    ],
+
+    techStack: [
+      {
+        name: 'Next.js 16',
+        category: 'frontend',
+        icon: 'SiNextdotjs',
+        version: '16.5.3',
+        purpose:
+          'App Router BFF, React 19, TypeScript 5 strict, Cache Components, Partial Prefetching, dan SSE streaming proxy.',
+        isPrimary: true,
+      },
+      {
+        name: 'Python FastAPI',
+        category: 'backend',
+        icon: 'SiFastapi',
+        version: '0.115+',
+        purpose:
+          'AI microservice stateless (Python 3.12, Uvicorn, Pydantic 2.10, HTTPX) untuk 4-stage pipeline, parser PDF/CSV/XLSX (pypdf, pdfplumber, openpyxl), dan mesin 37 KPI deterministik.',
+        isPrimary: true,
+      },
+      {
+        name: 'Google Gemini',
+        category: 'ai-ml',
+        icon: 'SiGooglegemini',
+        version: 'GenAI SDK 3.12+',
+        purpose:
+          'Ekstraksi multimodal berbasis Evidence Gate, stateful Interactions API, deterministic forecast tools, fallback chain + cooldown tracker, dan transkripsi audio ephemeral.',
+        isPrimary: true,
+      },
+      {
+        name: 'Neon Postgres',
+        category: 'database',
+        icon: 'SiPostgresql',
+        purpose:
+          '6 tabel bisnis dengan 24 policy Force RLS (peran non-bypass), Neon Auth 0.8, Neon Realtime 0.2, dan private Object Storage S3-compatible.',
+        isPrimary: true,
+      },
+      {
+        name: 'Tailwind & GSAP',
+        category: 'styling',
+        icon: 'SiTailwindcss',
+        version: '4.3 / 3.15',
+        purpose:
+          'UI Swiss editorial & VisionOS 3D Spatial Glass (8 tema, pointer 3D 0% idle CPU), Framer Motion, Radix UI, dan maskot SVG 60fps.',
+      },
+      {
+        name: 'Vercel AI SDK',
+        category: 'tooling',
+        icon: 'SiVercel',
+        version: '7.x',
+        purpose:
+          'Streaming & Neon AI SDK Provider 1.5 selaras kontrak skema ketat antara Next.js BFF dan FastAPI AI Engine.',
+      },
+      {
+        name: 'Docker & PWA',
+        category: 'devops',
+        icon: 'SiDocker',
+        purpose:
+          'Non-root Python slim container (locked uv), 28 automated pytest-asyncio, offline Service Worker, dan deploy Vercel + Railway/Render.',
+      },
+    ],
+    tags: [
+      'Next.js 16',
+      'FastAPI',
+      'Python',
+      'Google Gemini',
+      'PostgreSQL RLS',
+      'TypeScript',
+      'AI Analytics',
+      'GSAP',
+      'Docker',
+      'PWA',
+    ],
+
+    links: {
+      demo: 'https://jovix-teal.vercel.app',
+      repository: {
+        url: 'https://github.com/Jovan-SW/web_ai_business_analytics',
+        provider: 'github',
+        isPrivate: false,
+      },
+      caseStudy: '/projects/jovix-ai-business-analytics',
+    },
+
+    media: {
+      thumbnail: {
+        url: '/projects/jovixAi/thumbnail.png',
+        alt: 'Jovix AI — Landing Page Swiss Editorial & Platform Web AI Business Analytics',
+      },
+      banner: {
+        url: '/projects/jovixAi/thumbnail.png',
+        alt: 'Jovix AI Web AI Business Analytics Showcase Banner',
+      },
+      gallery: [
+        {
+          id: 'jovix-landing',
+          type: 'image',
+          aspectRatio: '16/9',
+          url: '/projects/jovixAi/thumbnail.png',
+          alt: 'Landing Page Swiss Editorial Jovix AI dengan Status PWA Terinstal',
+          caption:
+            'Landing page Swiss editorial menampilkan proposisi audit margin, deteksi kebocoran biaya, dan status PWA terinstal.',
+        },
+        {
+          id: 'jovix-dashboard',
+          type: 'image',
+          aspectRatio: '16/9',
+          url: '/projects/jovixAi/dashboard.png',
+          alt: 'Dashboard 5-Tab VisionOS 3D Spatial Glass dengan Provenance Bukti PDF',
+          caption:
+            'Dashboard eksekutif: deteksi skala otomatis (JUTAAN ×1.000.000), 10/10 cakupan KPI inti, kutipan sumber PDF, dan grafik alokasi biaya.',
+        },
+        {
+          id: 'jovix-copilot',
+          type: 'image',
+          aspectRatio: '16/9',
+          url: '/projects/jovixAi/agent.png',
+          alt: 'Workspace Penuh Jovix Business Copilot dengan Input Suara & Maskot GSAP',
+          caption:
+            'Jovix Copilot stateful dengan riwayat persisten, dikte suara multibahasa, pemicu proyeksi 3 bulan, dan maskot hiu SVG GSAP.',
+        },
+        {
+          id: 'jovix-onboarding',
+          type: 'image',
+          aspectRatio: '4/3',
+          url: '/projects/jovixAi/business-onboarding.png',
+          alt: 'Workspace Onboarding Studio Multi-Mode & Live Workspace Preview',
+          caption:
+            'Onboarding Studio (Document, Guided, Hybrid) dengan unggah privat PDF/CSV/XLSX maks. 4 MB dan pratinjau metrik serta AI Readiness live.',
+        },
+        {
+          id: 'jovix-mobile',
+          type: 'image',
+          aspectRatio: '9/16',
+          url: '/projects/jovixAi/mobile-view.png',
+          alt: 'Tampilan Mobile PWA Jovix AI — Kartu KPI Terverifikasi & Floating Dock',
+          caption:
+            'Tampilan mobile PWA responsif dengan notifikasi verifikasi skala, kartu KPI berkutipan halaman, dan floating dock navigasi.',
+        },
+      ],
+    },
+
+    role: 'Solo Full-Stack & AI Systems Engineer',
+    responsibilities: [
+      'Merancang skema multi-tenant PostgreSQL (5 migrasi SQL, 6 tabel, 24 policy Force RLS via peran non-bypass), Neon Auth, dan private S3 object storage.',
+      'Membangun microservice Python FastAPI: 4-Stage Anti-Hallucination Pipeline, Evidence Gate, parser PDF/CSV/XLSX aman, mesin 37 KPI deterministik ID–EN, dan proteksi SSRF.',
+      'Mengembangkan Jovix Copilot stateful di Google Gemini Interactions API (SSE, auto-recovery, Context Delta), forecast & what-if deterministik, dikte suara ephemeral, dan maskot SVG GSAP 60fps.',
+      'Mendesain landing page Swiss editorial, Onboarding Studio, dashboard 5 tab VisionOS 3D Spatial Glass (8 tema, 0% idle CPU tanpa WebGL), PWA offline, Docker, dan 28 automated pytest.',
+    ],
+    teamSize: 'Solo Creator',
+
+    metrics: [
+      {
+        label: 'Mesin Akuntansi Anti-Halusinasi',
+        value: '37 KPI · 28 Tests',
+        description:
+          'Pipeline 4-tahap Evidence Gate (kutipan verbatim + halaman), 23 metrik mentah + 14 rasio derivasi EN–ID, dikunci 28 automated pytest.',
+        trend: 'up',
+      },
+      {
+        label: 'Arsitektur Multi-Tenant End-to-End',
+        value: '24 RLS · 15 APIs',
+        description:
+          '58.000+ baris TypeScript, Python & SQL dalam 21 hari solo: 11 Next.js BFF + 4 FastAPI endpoints, 6 tabel Force RLS, dan private S3 storage.',
+        trend: 'up',
+      },
+      {
+        label: '3D Spatial Glass, Copilot & PWA',
+        value: '0% Idle CPU · 60fps',
+        description:
+          'Dashboard 5 tab & 8 tema tanpa WebGL, Copilot Gemini Interactions API + Voice Dictation ephemeral, dan instalasi PWA.',
+        trend: 'up',
+      },
+    ],
+
+    seo: {
+      metaTitle: 'Jovix AI — Web AI Business Analytics | Studi Kasus Full-Stack & AI',
+      metaDescription:
+        'Studi kasus Jovix AI: platform Web AI Business Analytics berbasis Next.js 16, Python FastAPI, 4-Stage Anti-Hallucination Pipeline, 24 policy PostgreSQL RLS, dan VisionOS 3D Spatial Glass oleh Jovan Sebastian William.',
+      keywords: [
+        'Jovix AI',
+        'AI Business Analytics',
+        'Next.js 16',
+        'Python FastAPI',
+        'PostgreSQL RLS',
+        'Google Gemini Interactions API',
+        'Anti-Hallucination AI Pipeline',
+      ],
+    },
+  },
+
+  // ----------------------------------------------------------------------------
+  // PROYEK 2: JOVIQUE (E-COMMERCE NEXT.JS)
   // ----------------------------------------------------------------------------
   {
     id: 'proj-jovique-official',
@@ -13,7 +313,7 @@ export const PROJECTS_DATA: Project[] = [
     subCategories: ['Frontend', 'UI/UX Design'],
     status: 'completed',
     featured: true,
-    order: 1,
+    order: 2,
 
     timeline: {
       startDate: '2026-09-07',
@@ -219,7 +519,7 @@ export const PROJECTS_DATA: Project[] = [
   },
 
   // ----------------------------------------------------------------------------
-  // PROYEK 2: REVLUME (MOVIE EXPLORER REACT + TMDB)
+  // PROYEK 3: REVLUME (MOVIE EXPLORER REACT + TMDB)
   // ----------------------------------------------------------------------------
   {
     id: 'proj-revlume-movies',
@@ -230,7 +530,7 @@ export const PROJECTS_DATA: Project[] = [
     subCategories: ['Frontend', 'UI/UX Design'],
     status: 'completed',
     featured: true,
-    order: 2,
+    order: 3,
 
     timeline: {
       startDate: '2026-08-24',
@@ -428,7 +728,7 @@ export const PROJECTS_DATA: Project[] = [
   },
 
   // ----------------------------------------------------------------------------
-  // PROYEK 3: BARBER'O (BARBERSHOP CATALOG & RESERVATION)
+  // PROYEK 4: BARBER'O (BARBERSHOP CATALOG & RESERVATION)
   // ----------------------------------------------------------------------------
   {
     id: 'proj-barber-o',
@@ -439,7 +739,7 @@ export const PROJECTS_DATA: Project[] = [
     subCategories: ['Full-Stack', 'UI/UX Design'],
     status: 'completed',
     featured: true,
-    order: 3,
+    order: 4,
 
     timeline: {
       startDate: '2026-07-12',
@@ -652,7 +952,250 @@ export function getAllProjectCategories(): string[] {
 // ----------------------------------------------------------------------------
 export const PROJECTS_DATA_EN: Record<string, Partial<Project>> = {
   // ----------------------------------------------------------------------------
-  // PROJECT 1: JOVIQUE OFFICIAL STORE
+  // PROJECT 1: JOVIX AI — WEB AI BUSINESS ANALYTICS
+  // ----------------------------------------------------------------------------
+  'proj-jovix-ai': {
+    tagline:
+      'Evidence-grounded AI analytics turning raw PDF, CSV, and Excel reports into audited KPI dashboards and a stateful Copilot.',
+    category: 'Full-Stack & AI',
+    summary:
+      'Converts financial and sales files (PDF, CSV, XLSX) into KPI dashboards backed by verbatim source citations. Built on Next.js 16 BFF, Python FastAPI AI Engine, and 24 PostgreSQL RLS policies for 8 industries.',
+    description:
+      'Jovix AI turns raw operational files—financial PDFs, POS CSV exports, and Excel workbooks—into evidence-grounded KPI dashboards and a stateful text-and-voice Copilot. Built for founders, growing SMBs, and operators across 8 verticals (F&B, Retail, E-Commerce, SaaS, Services, Manufacturing, Healthcare) to run instant margin audits, cost-leak checks, and scenario forecasts without a data team or complex BI stack.',
+    architectureOverview:
+      'Two-service split: Next.js 16 App Router BFF (Neon Auth, private S3 storage, atomic PostgreSQL transactions with 24 Force RLS policies) paired with a stateless Python FastAPI AI Engine. Ingestion runs asynchronously via 5-minute SSRF-guarded presigned URLs, a 4-stage anti-hallucination pipeline, and a deterministic 37-KPI engine; Copilot streams stateful SSE via Google Gemini Interactions API with Context Delta sync.',
+    problemStatement:
+      '1. Manual Reconciliations & Fragile Sheets: Sales and cost data scatter across inconsistent PDFs, CSVs, and Excel files; weekly audits take hours and formulas break whenever columns shift.\n2. Hidden Margin Leaks & Generic AI Hallucinations: Revenue growth often masks profit erosion (unchecked promos, rising overhead, duplicate bills), while generic LLMs fabricate numbers, misread scales (thousands vs. millions), and fail accounting math.\n3. Passive BI Dashboards: Static charts show past totals without diagnosing root causes, citing source PDF pages, or simulating forward decisions.\n4. Enterprise BI Overhead: Legacy BI demands data engineers, lengthy ETL setup, and steep onboarding—impractical for lean founders and operators.',
+    solution:
+      '1. Private Ingestion & 4-Stage Anti-Hallucination Pipeline: Files land in private storage before PDF triage and local CSV/XLSX parsing. Gemini extracts raw facts only with verbatim citations and page numbers (Evidence Gate); scale checks and 37 KPIs run deterministically in Python & TypeScript—zero AI-invented math.\n2. Evidence-Grounded KPI Dashboard: Every metric surfaces its source badge and verbatim quote. Operators remap Unmapped Line Items, resolve cross-document Metric Conflicts, or apply audited Metric Overrides directly inside the dashboard.\n3. Stateful Copilot, Deterministic Simulations & Voice: Synced live to the Context Digest via Gemini Interactions API. 1–12 period forecasts (Conservative, Baseline, Optimistic) and What-If simulations run on deterministic tools, paired with ephemeral multilingual voice dictation.\n4. Lightweight 3D Workspace, Isolated & Installable: 5-tab VisionOS 3D Spatial Layered Glass UI (8 themes) without WebGL, tenant isolation via 24 PostgreSQL RLS policies, and offline-ready PWA support.',
+    keyLearnings: [
+      'Separate semantic comprehension (LLM fact + quote extraction) from numerical truth (deterministic accounting code) to ship auditable, hallucination-free AI analytics.',
+      'Enforce multi-tenant isolation with defense-in-depth: Force RLS in PostgreSQL, upload magic-byte & zip/XXE checks, SSRF host + DNS IP guards, and prompt-injection escaping.',
+      'Production reliability lives in failure modes: cold-start wakeup retries, model fallback + cooldown tracking, Postgres stateful chain recovery, 4 MB payload caps, and strict cache headers.',
+    ],
+    challenges: [
+      {
+        title: 'Metric Hallucinations, Scale Misreads & Heterogeneous PDF Mapping Collisions',
+        problem:
+          'Business PDFs mix scans, multi-page layouts, ID/EN number formats, parenthetical negatives, "thousands/millions" scale headers, and multi-period columns. LLM KPI math causes hallucinations, while unmapped line-item UI initially risked cross-row default-target collisions.',
+        solution:
+          'Split extraction and math in a 4-stage pipeline: Python financial-page triage, strict verbatim Evidence Gate from Gemini, plus deterministic scale validation, conflict checks, and 37-KPI derivation in Python & TypeScript alongside UI default-target guards and mapped badges.',
+        result:
+          'Unquoted numbers are auto-rejected, non-financial uploads blocked, explicit zeros safe from zero-division, and all edge cases locked by 28 automated pytest suites.',
+      },
+      {
+        title: 'Serverless Bridge Reliability (Vercel ↔ Railway/Render), Rate Limits & Copilot Chains',
+        problem:
+          'AI Engine containers hit cold starts (502/503/504), env URLs can misformat, Gemini quotas (429) spike unpredictably, and Interactions API chains expire or drift when dashboard figures change mid-session.',
+        solution:
+          'Built a self-healing URL parser, automatic wakeup retries (502/503/504), sequential model fallback with per-model cooldown tracking (429/503), Postgres history auto-recovery, and live Context Delta injection on metric edits.',
+        result:
+          'Document ingestion and SSE Copilot sessions stay uninterrupted across cold starts, rate limits, and real-time dashboard changes.',
+      },
+      {
+        title: '60fps 3D Spatial Layered Glass & Interactive SVG Mascot Without WebGL',
+        problem:
+          'Three.js or per-card React springs bloat bundles, re-render on pointer movement, blur nested 3D text, and cause double-tilt conflicts during chart scrubbing.',
+        solution:
+          'Engineered a zero-dependency 3D pointer loop (1 root delegated listener + lazy rAF lerp, 0% idle CPU), width-adaptive tilt angles, automatic damping on parent cards (0.35x) & chart zones (0.25x), decoupled Framer Motion entrance from CSS 3D hover, and calibrated GSAP SVG joint origins.',
+        result:
+          'Layered 3D glass and the interactive mascot sustain 60fps across 8 themes, stay light on mid-range laptops, remain touch-safe, and honor prefers-reduced-motion.',
+      },
+    ],
+    features: [
+      {
+        title: 'Multi-Mode Onboarding Studio & Private Ingestion',
+        description:
+          'Document, Guided, and Hybrid modes for 8 industries & 5 currencies (IDR, USD, SGD, MYR, EUR), magic-byte checks, zip/XXE bomb protection, and live workspace preview.',
+        icon: 'UploadCloud',
+      },
+      {
+        title: '4-Stage Anti-Hallucination & 37-KPI Engine',
+        description:
+          'Financial PDF triage, verbatim Evidence Gate citations, scale & parenthetical negative parsing, targeted retry, and bilingual ID–EN deterministic calculation of 37 KPIs.',
+        icon: 'FileCheck2',
+      },
+      {
+        title: '5-Tab VisionOS 3D Spatial Glass Dashboard',
+        description:
+          'Overview, Financials, AI Insights, Data Sources, and Settings across 8 themes with Metric Provenance, Unmapped Item mapping, and Metric Conflict resolution.',
+        icon: 'LayoutDashboard',
+      },
+      {
+        title: 'Stateful Jovix Copilot & What-If Forecasting',
+        description:
+          'Floating Side-Drawer and Full Workspace modes on Gemini Interactions API with persistent history, Context Delta sync, 1–12 period 3-scenario forecasts, and deterministic What-If tools.',
+        icon: 'Bot',
+      },
+      {
+        title: 'Ephemeral Voice Dictation & 60fps GSAP Mascot',
+        description:
+          'Multilingual speech dictation (including mixed ID–EN) processed in memory without saving audio, paired with a cursor- and mic-reactive SVG shark mascot.',
+        icon: 'Mic',
+      },
+      {
+        title: 'Multi-Tenant RLS Security & Installable PWA',
+        description:
+          '24 Force RLS policies, SSRF host + DNS public-IP guard, prompt-injection escaping, strict HTTP security headers, and offline-capable PWA support.',
+        icon: 'ShieldCheck',
+      },
+    ],
+    techStack: [
+      {
+        name: 'Next.js 16',
+        category: 'frontend',
+        icon: 'SiNextdotjs',
+        version: '16.5.3',
+        purpose:
+          'App Router BFF, React 19, strict TypeScript 5, Cache Components, Partial Prefetching, and SSE streaming proxy.',
+        isPrimary: true,
+      },
+      {
+        name: 'Python FastAPI',
+        category: 'backend',
+        icon: 'SiFastapi',
+        version: '0.115+',
+        purpose:
+          'Stateless AI microservice (Python 3.12, Uvicorn, Pydantic 2.10, HTTPX) for the 4-stage pipeline, safe PDF/CSV/XLSX parsers (pypdf, pdfplumber, openpyxl), and 37-KPI engine.',
+        isPrimary: true,
+      },
+      {
+        name: 'Google Gemini',
+        category: 'ai-ml',
+        icon: 'SiGooglegemini',
+        version: 'GenAI SDK 3.12+',
+        purpose:
+          'Evidence-gated multimodal extraction, stateful Interactions API, deterministic forecast tools, fallback chain + cooldown tracker, and ephemeral voice transcription.',
+        isPrimary: true,
+      },
+      {
+        name: 'Neon Postgres',
+        category: 'database',
+        icon: 'SiPostgresql',
+        purpose:
+          '6 business tables with 24 Force RLS policies (non-bypass role), Neon Auth 0.8, Neon Realtime 0.2, and private S3-compatible Object Storage.',
+        isPrimary: true,
+      },
+      {
+        name: 'Tailwind & GSAP',
+        category: 'styling',
+        icon: 'SiTailwindcss',
+        version: '4.3 / 3.15',
+        purpose:
+          'Swiss editorial UI & VisionOS 3D Spatial Glass (8 themes, 0% idle CPU pointer engine), Framer Motion, Radix UI, and 60fps SVG mascot.',
+      },
+      {
+        name: 'Vercel AI SDK',
+        category: 'tooling',
+        icon: 'SiVercel',
+        version: '7.x',
+        purpose:
+          'Streaming & Neon AI SDK Provider 1.5 aligned with strict schema contracts between Next.js BFF and FastAPI AI Engine.',
+      },
+      {
+        name: 'Docker & PWA',
+        category: 'devops',
+        icon: 'SiDocker',
+        purpose:
+          'Non-root Python slim image (locked uv), 28 automated pytest-asyncio suites, offline Service Worker, and Vercel + Railway/Render deployment.',
+      },
+    ],
+    media: {
+      thumbnail: {
+        url: '/projects/jovixAi/thumbnail.png',
+        alt: 'Jovix AI — Swiss Editorial Landing Page & AI Business Analytics Platform',
+      },
+      banner: {
+        url: '/projects/jovixAi/thumbnail.png',
+        alt: 'Jovix AI Web AI Business Analytics Showcase Banner',
+      },
+      gallery: [
+        {
+          id: 'jovix-landing',
+          type: 'image',
+          aspectRatio: '16/9',
+          url: '/projects/jovixAi/thumbnail.png',
+          alt: 'Jovix AI Swiss Editorial Landing Page with Installed PWA State',
+          caption:
+            'Swiss editorial landing page presenting automated margin audits, cost-leak detection, and installed desktop PWA status.',
+        },
+        {
+          id: 'jovix-dashboard',
+          type: 'image',
+          aspectRatio: '16/9',
+          url: '/projects/jovixAi/dashboard.png',
+          alt: '5-Tab VisionOS 3D Spatial Glass Dashboard with Verbatim PDF Source Provenance',
+          caption:
+            'Executive dashboard: automatic scale detection (JUTAAN ×1,000,000), 10/10 core KPI coverage, verbatim PDF source citations, and cost pillar charts.',
+        },
+        {
+          id: 'jovix-copilot',
+          type: 'image',
+          aspectRatio: '16/9',
+          url: '/projects/jovixAi/agent.png',
+          alt: 'Full-Workspace Jovix Business Copilot with Voice Input & GSAP Mascot',
+          caption:
+            'Stateful Jovix Copilot with persistent chat sessions, multilingual voice dictation, 3-month forecast triggers, and GSAP SVG shark mascot.',
+        },
+        {
+          id: 'jovix-onboarding',
+          type: 'image',
+          aspectRatio: '4/3',
+          url: '/projects/jovixAi/business-onboarding.png',
+          alt: 'Multi-Mode Workspace Onboarding Studio with Live KPI Preview',
+          caption:
+            'Onboarding Studio (Document, Guided, Hybrid) with private PDF/CSV/XLSX uploads up to 4 MB alongside live KPI and AI Readiness previews.',
+        },
+        {
+          id: 'jovix-mobile',
+          type: 'image',
+          aspectRatio: '9/16',
+          url: '/projects/jovixAi/mobile-view.png',
+          alt: 'Responsive Mobile PWA View — Audited KPIs & Floating Bottom Dock',
+          caption:
+            'Responsive mobile PWA preserving scale verification notices, page-cited KPI cards, and a floating bottom navigation dock.',
+        },
+      ],
+    },
+    role: 'Solo Full-Stack & AI Systems Engineer',
+    responsibilities: [
+      'Architected multi-tenant PostgreSQL (5 SQL migrations, 6 tables, 24 Force RLS policies via non-bypass role), Neon Auth, and private S3 object storage.',
+      'Built Python FastAPI AI Engine: 4-Stage Anti-Hallucination Pipeline, Evidence Gate, safe PDF/CSV/XLSX parsers, bilingual 37-KPI deterministic engine, and SSRF guard.',
+      'Engineered stateful Jovix Copilot on Google Gemini Interactions API (SSE, auto-recovery, Context Delta), deterministic forecast/what-if tools, ephemeral voice dictation, and 60fps GSAP SVG mascot.',
+      'Crafted Swiss editorial landing page, Onboarding Studio, 5-tab VisionOS 3D Spatial Glass dashboard (8 themes, 0% idle CPU without WebGL), offline PWA, Docker, and 28 automated pytest suites.',
+    ],
+    metrics: [
+      {
+        label: 'Anti-Hallucination Accounting Engine',
+        value: '37 KPI · 28 Tests',
+        description:
+          '4-stage Evidence Gate pipeline (verbatim quote + page), 23 raw metrics + 14 derived ID–EN ratios, verified by 28 automated pytest suites.',
+        trend: 'up',
+      },
+      {
+        label: 'End-to-End Multi-Tenant Architecture',
+        value: '24 RLS · 15 APIs',
+        description:
+          '58,000+ lines of TypeScript, Python & SQL built solo in 21 days: 11 Next.js BFF + 4 FastAPI endpoints, 6 Force RLS tables, and private S3 storage.',
+        trend: 'up',
+      },
+      {
+        label: '3D Spatial Glass, Copilot & PWA',
+        value: '0% Idle CPU · 60fps',
+        description:
+          '5-tab dashboard across 8 themes without WebGL, stateful Gemini Interactions Copilot with ephemeral voice dictation, and installable PWA.',
+        trend: 'up',
+      },
+    ],
+    timeline: {
+      startDate: '2026-12-09',
+      endDate: '2026-12-30',
+      duration: '3 weeks (21 days)',
+    },
+  },
+
+  // ----------------------------------------------------------------------------
+  // PROJECT 2: JOVIQUE OFFICIAL STORE
   // ----------------------------------------------------------------------------
   'proj-jovique-official': {
     tagline: 'Contemporary D2C fashion e-commerce platform with fast performance, dynamic catalog, and unified checkout.',
@@ -749,6 +1292,53 @@ export const PROJECTS_DATA_EN: Record<string, Partial<Project>> = {
         purpose: 'Cloud deployment and hosting platform',
       },
     ],
+    media: {
+      thumbnail: {
+        url: '/projects/jovique/thumbnail.png',
+        alt: 'Jovique Official Store — Landing Page & Editorial Fashion Hero Banner',
+      },
+      banner: {
+        url: '/projects/jovique/thumbnail.png',
+        alt: 'Jovique Official Store Showcase Banner',
+      },
+      gallery: [
+        {
+          id: 'jovique-thumb',
+          type: 'image',
+          url: '/projects/jovique/thumbnail.png',
+          alt: 'Jovique Official Store Main Landing Page',
+          caption: 'Main storefront featuring a modern editorial fashion aesthetic.',
+        },
+        {
+          id: 'jovique-product-page',
+          type: 'image',
+          url: '/projects/jovique/product-page.png',
+          alt: 'Jovique Curated Apparel Catalog Page',
+          caption: 'Curated apparel catalog with dynamic category filtering.',
+        },
+        {
+          id: 'jovique-product-detail',
+          type: 'image',
+          url: '/projects/jovique/product-detail.png',
+          alt: 'Complete Garment Product Detail Page',
+          caption: 'Material details, size selection, and direct purchase actions.',
+        },
+        {
+          id: 'jovique-payment-gateway',
+          type: 'image',
+          url: '/projects/jovique/payment-gateway.png',
+          alt: 'Unified Checkout and Payment Flow',
+          caption: 'Integrated checkout workflow validating digital purchases immediately.',
+        },
+        {
+          id: 'jovique-success-payment',
+          type: 'image',
+          url: '/projects/jovique/success-payment.png',
+          alt: 'Order Confirmation and Payment Success Screen',
+          caption: 'Order confirmation state with itemized invoice summary.',
+        },
+      ],
+    },
     role: 'Solo Full-Stack Engineer',
     responsibilities: [
       'Designing and building the entire D2C e-commerce web interface from scratch using Next.js',
@@ -880,6 +1470,46 @@ export const PROJECTS_DATA_EN: Record<string, Partial<Project>> = {
         purpose: 'Deployment and hosting platform',
       },
     ],
+    media: {
+      thumbnail: {
+        url: '/projects/revlume/thumbnail.png',
+        alt: 'RevLume — Interactive Movie Discovery Home Screen',
+      },
+      banner: {
+        url: '/projects/revlume/thumbnail.png',
+        alt: 'RevLume Cinematic Showcase Banner',
+      },
+      gallery: [
+        {
+          id: 'revlume-thumb',
+          type: 'image',
+          url: '/projects/revlume/thumbnail.png',
+          alt: 'RevLume Movie Explorer Main Landing Screen',
+          caption: 'Cinematic home screen highlighting trending and popular releases.',
+        },
+        {
+          id: 'revlume-explore',
+          type: 'image',
+          url: '/projects/revlume/movies-explore.png',
+          alt: 'Multi-Parameter Movie Search and Filter Grid',
+          caption: 'Instant search and filtering by genre, critic rating, and popularity.',
+        },
+        {
+          id: 'revlume-detail',
+          type: 'image',
+          url: '/projects/revlume/movie-detail.png',
+          alt: 'Detailed Movie Information View',
+          caption: 'Full synopsis, ratings, runtime, and cast roster in one clean view.',
+        },
+        {
+          id: 'revlume-watchlist',
+          type: 'image',
+          url: '/projects/revlume/watchlist.png',
+          alt: 'Saved Movie Watchlist Synced with Supabase',
+          caption: 'Personal saved watchlist persisted through Supabase.',
+        },
+      ],
+    },
     role: 'Solo Full-Stack Engineer',
     responsibilities: [
       'Building the entire Single Page Application (SPA) user interface from scratch using React',
@@ -997,6 +1627,46 @@ export const PROJECTS_DATA_EN: Record<string, Partial<Project>> = {
         purpose: 'Web deployment and hosting platform',
       },
     ],
+    media: {
+      thumbnail: {
+        url: '/projects/barber-o/thumbnail.png',
+        alt: "Barber'O — Main Landing Page & Barbershop Service Showcase",
+      },
+      banner: {
+        url: '/projects/barber-o/thumbnail.png',
+        alt: "Barber'O Showcase Banner",
+      },
+      gallery: [
+        {
+          id: 'barbero-thumb',
+          type: 'image',
+          url: '/projects/barber-o/thumbnail.png',
+          alt: "Barber'O Groomed to Perfection Landing Page",
+          caption: 'Modern vintage-styled landing page presenting grooming packages.',
+        },
+        {
+          id: 'barbero-booking',
+          type: 'image',
+          url: '/projects/barber-o/booking-form.png',
+          alt: 'Interactive Appointment Reservation Form',
+          caption: 'Validated appointment booking form for date, time slot, and service selection.',
+        },
+        {
+          id: 'barbero-login',
+          type: 'image',
+          url: '/projects/barber-o/login.png',
+          alt: 'Customer and Staff Sign-In Page',
+          caption: 'Sign-in screen for managing appointment history and shop operations.',
+        },
+        {
+          id: 'barbero-success',
+          type: 'image',
+          url: '/projects/barber-o/success.png',
+          alt: 'Reservation Confirmed Modal',
+          caption: 'Immediate confirmation modal verifying that the booking is recorded.',
+        },
+      ],
+    },
     role: 'Solo Full-Stack Engineer',
     responsibilities: [
       'Architecting pure web application using HTML5, CSS3, and Vanilla JavaScript',
@@ -1046,6 +1716,12 @@ export function getLocalizedProject(project: Project, lang: 'id' | 'en'): Projec
       ...project.timeline,
       ...(enOverride.timeline || {}),
     },
+    media: enOverride.media
+      ? {
+          ...project.media,
+          ...enOverride.media,
+        }
+      : project.media,
     metrics: enOverride.metrics || project.metrics,
     features: enOverride.features || project.features,
     challenges: enOverride.challenges || project.challenges,
@@ -1059,7 +1735,9 @@ export function getLocalizedProject(project: Project, lang: 'id' | 'en'): Projec
  * Helper function: Ambil seluruh daftar proyek sesuai bahasa yang dipilih
  */
 export function getLocalizedProjects(lang: 'id' | 'en'): Project[] {
-  return PROJECTS_DATA.map((p) => getLocalizedProject(p, lang));
+  return [...PROJECTS_DATA]
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+    .map((p) => getLocalizedProject(p, lang));
 }
 
 /**

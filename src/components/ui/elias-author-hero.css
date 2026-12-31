@@ -1575,7 +1575,7 @@
 .ea-showcase-info {
   position: absolute;
   z-index: 4;
-  right: 84px;
+  right: 104px;
   bottom: 11px;
   left: 13px;
   display: flex;
@@ -1693,7 +1693,7 @@
 
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .ea-showcase-info {
-    right: max(76px, 84 * var(--ea-u));
+    right: max(98px, 106 * var(--ea-u));
     bottom: calc(10 * var(--ea-u));
     left: calc(12 * var(--ea-u));
   }

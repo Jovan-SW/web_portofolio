@@ -50,19 +50,20 @@ export default function ProjectSection() {
     id: project.id,
     title: project.title,
     description: project.tagline || project.summary,
-    imageSrc: project.media?.thumbnail?.url || '/projects/jovique/thumbnail.png',
+    imageSrc: project.media?.thumbnail?.url || '/projects/jovixAi/thumbnail.png',
     href: `/projects/${project.slug}`,
     tag: project.category,
     project,
   }));
 
-  const activeProject = cardItems[activeIndex]?.project || localizedProjects[0];
+  const safeActiveIndex = activeIndex < cardItems.length ? activeIndex : 0;
+  const activeProject = cardItems[safeActiveIndex]?.project || localizedProjects[0];
   const activeRepoUrl = getRepoUrl(activeProject.links?.repository);
 
   return (
     <section
       id="projects"
-      aria-label="Project Section"
+      aria-label={lang === 'en' ? 'Projects Section' : 'Bagian Proyek'}
       className="py-14 sm:py-24 relative overflow-hidden"
     >
       {/* 3D Glacial Ice Fog Mist Effect on Scroll */}
@@ -88,15 +89,16 @@ export default function ProjectSection() {
           </p>
         </div>
 
-        {/* 3D Card Stack Component - Compact & Smooth Swiping on Mobile */}
+        {/* 3D Card Stack Component — Symmetrical 3-Card Stage (1 Left, 1 Center, 1 Right; 4th Tucked Cleanly Behind) */}
         <div className="w-full mb-8 sm:mb-12">
           <CardStack<PortfolioCardItem>
             items={cardItems}
             initialIndex={0}
+            maxVisible={3}
             cardWidth={isMobile ? 305 : 560}
             cardHeight={isMobile ? 230 : 350}
             overlap={isMobile ? 0.38 : 0.46}
-            spreadDeg={isMobile ? 20 : 34}
+            spreadDeg={isMobile ? 7 : 11.5}
             perspectivePx={isMobile ? 850 : 1200}
             depthPx={isMobile ? 70 : 130}
             tiltXDeg={isMobile ? 8 : 10}
@@ -108,6 +110,7 @@ export default function ProjectSection() {
             loop={true}
             autoAdvance={false}
             showDots={true}
+            lang={lang}
             onChangeIndex={(index) => setActiveIndex(index)}
             renderCard={(item, { active }) => {
               const { project } = item;
@@ -123,7 +126,9 @@ export default function ProjectSection() {
                         src={project.media.thumbnail.url}
                         alt={project.title}
                         fill
-                        className="object-cover object-top filter brightness-[0.72] contrast-[1.08]"
+                        className={`object-cover ${
+                          project.id === 'proj-jovix-ai' ? 'object-left-top' : 'object-top'
+                        } filter brightness-[0.72] contrast-[1.08]`}
                         sizes="(max-width: 768px) 310px, 560px"
                       />
                     ) : (
@@ -178,7 +183,6 @@ export default function ProjectSection() {
                         href={projectUrl}
                         className="group/btn inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white text-[10px] sm:text-xs font-bold shadow-md shadow-blue-600/30 transition-all cursor-pointer"
                         onClick={(e) => {
-                          // Allow natural navigation without stopping event propagation if active
                           if (!active) {
                             e.preventDefault();
                           }
@@ -239,9 +243,9 @@ export default function ProjectSection() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
               {/* Left 2 Cols: Architectural Highlight & Project Info */}
               <div className="lg:col-span-2 space-y-4">
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#081426]/70 text-[#93c5fd] border border-[#93c5fd]/25 shadow-sm transition-colors">
-                    {activeProject.category}
+                    {String(safeActiveIndex + 1).padStart(2, '0')} / {String(cardItems.length).padStart(2, '0')} · {activeProject.category}
                   </span>
                   <span className="text-xs text-[#6ea8fe]/60">•</span>
                   <span className="text-xs text-slate-300 font-medium">{activeProject.role}</span>

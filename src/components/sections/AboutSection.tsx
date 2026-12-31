@@ -116,7 +116,7 @@ export default function AboutSection() {
           {
             icon: Cpu,
             tag: 'LLM · Otomasi',
-            title: 'AI Integration',
+            title: 'Integrasi AI',
             detail: 'Integrasi model AI dan otomasi alur kerja langsung ke dalam produk nyata.',
           },
           {
@@ -246,7 +246,7 @@ export default function AboutSection() {
                     className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#f1f5fa] leading-tight"
                     style={{ fontFamily: 'var(--font-satoshi), Satoshi, sans-serif' }}
                   >
-                    Technical Journey
+                    {t('about.title')}
                   </h2>
 
                   <p className="mt-4 sm:mt-5 max-w-2xl mx-auto font-serif-contemporary text-sm sm:text-[15.5px] md:text-[16px] leading-[1.78] text-slate-200 font-normal">

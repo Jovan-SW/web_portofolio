@@ -19,6 +19,7 @@
  * Primary domain/category of the project.
  */
 export type ProjectCategory =
+  | 'Full-Stack & AI'
   | 'Full-Stack'
   | 'Fullstack'
   | 'Frontend'

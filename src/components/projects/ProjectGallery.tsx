@@ -55,6 +55,8 @@ export default function ProjectGallery({
   }
 
   const counter = `${String(safeIndex + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`;
+  const isPortrait = activeItem.aspectRatio === '9/16';
+  const isFourThree = activeItem.aspectRatio === '4/3';
 
   return (
     <div className="w-full flex flex-col gap-4">
@@ -66,7 +68,13 @@ export default function ProjectGallery({
           className="pointer-events-none absolute top-0 inset-x-10 h-[1px] z-20 bg-gradient-to-r from-transparent via-[#93c5fd]/45 to-transparent"
         />
 
-        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#050d1a]">
+        <div
+          className={`relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden ${
+            isPortrait || isFourThree
+              ? 'bg-[radial-gradient(62%_75%_at_50%_45%,rgba(26,56,105,0.34),rgba(5,13,26,0.98))]'
+              : 'bg-[#050d1a]'
+          }`}
+        >
           {/* Dedicated full-frame zoom trigger button */}
           <button
             type="button"
@@ -76,18 +84,46 @@ export default function ProjectGallery({
                 ? `Expand screenshot ${safeIndex + 1}: ${activeItem.alt}`
                 : `Perbesar tangkapan layar ${safeIndex + 1}: ${activeItem.alt}`
             }
-            className="absolute inset-0 z-10 w-full h-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6ea8fe]"
+            className="absolute inset-0 z-10 w-full h-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6ea8fe] flex items-center justify-center"
           >
-            <Image
-              key={activeItem.url}
-              src={activeItem.url}
-              alt={activeItem.alt || `${title} screenshot ${safeIndex + 1}`}
-              fill
-              priority={safeIndex === 0}
-              quality={90}
-              className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 92vw, 1152px"
-            />
+            {isPortrait ? (
+              <span className="relative block h-[88%] aspect-[617/981] rounded-[1.15rem] overflow-hidden border border-[#93c5fd]/28 bg-[#081426] shadow-[0_24px_56px_-14px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
+                <Image
+                  key={activeItem.url}
+                  src={activeItem.url}
+                  alt={activeItem.alt || `${title} screenshot ${safeIndex + 1}`}
+                  fill
+                  priority={safeIndex === 0}
+                  quality={92}
+                  className="object-contain"
+                  sizes="(max-width: 768px) 60vw, 380px"
+                />
+              </span>
+            ) : isFourThree ? (
+              <span className="relative block h-[92%] max-w-[92%] aspect-[4/3] rounded-xl overflow-hidden border border-[#93c5fd]/22 bg-[#081426] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
+                <Image
+                  key={activeItem.url}
+                  src={activeItem.url}
+                  alt={activeItem.alt || `${title} screenshot ${safeIndex + 1}`}
+                  fill
+                  priority={safeIndex === 0}
+                  quality={92}
+                  className="object-contain"
+                  sizes="(max-width: 768px) 92vw, 900px"
+                />
+              </span>
+            ) : (
+              <Image
+                key={activeItem.url}
+                src={activeItem.url}
+                alt={activeItem.alt || `${title} screenshot ${safeIndex + 1}`}
+                fill
+                priority={safeIndex === 0}
+                quality={90}
+                className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 92vw, 1152px"
+              />
+            )}
           </button>
 
           {/* Subtle top-right expand button (sibling, not nested inside main button) */}
@@ -161,7 +197,11 @@ export default function ProjectGallery({
                   src={item.url}
                   alt={item.alt}
                   fill
-                  className="object-cover object-top transition-transform duration-300 group-hover/thumb:scale-[1.03]"
+                  className={`${
+                    item.aspectRatio === '9/16'
+                      ? 'object-contain p-1 bg-[#061121]'
+                      : 'object-cover object-top'
+                  } transition-transform duration-300 group-hover/thumb:scale-[1.03]`}
                   sizes="(max-width: 768px) 33vw, 20vw"
                 />
               </button>

@@ -241,7 +241,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      aria-label="Contact Section"
+      aria-label={lang === 'en' ? 'Contact Section' : 'Bagian Kontak'}
       className="py-16 sm:py-24 md:py-32 relative bg-transparent overflow-hidden"
     >
       {/* 3D Glacial Ice Fog Mist Effect on Scroll */}
@@ -372,7 +372,7 @@ export default function ContactSection() {
                       <LinkedinIcon className="w-4 h-4 sm:w-6 sm:h-6 fill-current" />
                     </div>
                     <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[8.5px] sm:text-[10px] font-mono font-bold text-sky-400 tracking-wider uppercase bg-sky-950/50 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-sky-400/30">
-                      <span>CONNECT</span>
+                      <span>{lang === 'en' ? 'CONNECT' : 'TERHUBUNG'}</span>
                       <ArrowUpRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 group-hover/li:translate-x-0.5 group-hover/li:-translate-y-0.5 transition-transform" />
                     </span>
                   </div>
@@ -388,7 +388,7 @@ export default function ContactSection() {
                     in/jovansebastian
                   </span>
                   <span className="text-[9px] sm:text-[10px] font-mono font-semibold text-[#0A66C2] uppercase bg-[#0A66C2]/10 px-1.5 sm:px-2 py-0.5 rounded-md border border-[#0A66C2]/20">
-                    Network
+                    {lang === 'en' ? 'Network' : 'Jaringan'}
                   </span>
                 </div>
               </motion.a>
@@ -411,7 +411,7 @@ export default function ContactSection() {
                       <GithubIcon className="w-4 h-4 sm:w-6 sm:h-6 fill-current" />
                     </div>
                     <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[8.5px] sm:text-[10px] font-mono font-bold text-slate-300 group-hover/gh:text-white tracking-wider uppercase bg-zinc-900 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-white/15">
-                      <span>CODEBASE</span>
+                      <span>{lang === 'en' ? 'CODEBASE' : 'KODE SUMBER'}</span>
                       <ArrowUpRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5 transition-transform" />
                     </span>
                   </div>
@@ -427,7 +427,7 @@ export default function ContactSection() {
                     github.com/Jovan-SW
                   </span>
                   <span className="text-[9px] sm:text-[10px] font-mono font-semibold text-slate-300 uppercase bg-white/10 px-1.5 sm:px-2 py-0.5 rounded-md border border-white/15">
-                    Repos
+                    {lang === 'en' ? 'Repos' : 'Repositori'}
                   </span>
                 </div>
               </motion.a>
@@ -515,7 +515,7 @@ export default function ContactSection() {
                 <div className="flex items-center gap-2 mb-1.5">
                   <Sparkles className="w-4 h-4 text-sky-400" />
                   <span className="text-[11px] font-mono tracking-widest text-sky-400 font-bold uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
-                    DIRECT INQUIRY
+                    {lang === 'en' ? 'DIRECT INQUIRY' : 'PESAN LANGSUNG'}
                   </span>
                 </div>
                 <h3

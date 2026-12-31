@@ -11,19 +11,25 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Bookmark,
+  Bot,
   Calendar,
   Check,
   CheckCircle2,
   Code2,
+  FileCheck2,
   Film,
+  LayoutDashboard,
   Lightbulb,
   AlertCircle,
+  Mic,
   Scissors,
   Search,
+  ShieldCheck,
   ShoppingBag,
   SlidersHorizontal,
   Sparkles,
   Star,
+  UploadCloud,
   Users,
   Zap,
 } from 'lucide-react';
@@ -64,6 +70,18 @@ const renderFeatureIcon = (name: string) => {
       return <Calendar className={cls} />;
     case 'Star':
       return <Star className={cls} />;
+    case 'UploadCloud':
+      return <UploadCloud className={cls} />;
+    case 'FileCheck2':
+      return <FileCheck2 className={cls} />;
+    case 'LayoutDashboard':
+      return <LayoutDashboard className={cls} />;
+    case 'Bot':
+      return <Bot className={cls} />;
+    case 'Mic':
+      return <Mic className={cls} />;
+    case 'ShieldCheck':
+      return <ShieldCheck className={cls} />;
     default:
       return <Sparkles className={cls} />;
   }
@@ -279,8 +297,11 @@ export default function ProjectDetailContent({ slug, initialProject }: Props) {
                 {t('detail.timeline')}
               </dt>
               <dd className="mt-1.5 text-sm sm:text-[15px] font-semibold text-[#f1f5fa] tabular-nums">
-                {project.timeline.startDate} —{' '}
-                {project.timeline.endDate || (lang === 'en' ? 'Completed' : 'Selesai')}
+                <span className="whitespace-nowrap">{project.timeline.startDate}</span>
+                {' — '}
+                <span className="whitespace-nowrap">
+                  {project.timeline.endDate || (lang === 'en' ? 'Completed' : 'Selesai')}
+                </span>
               </dd>
             </div>
             <div className="pt-5 border-t border-[#93c5fd]/12 lg:pt-0 lg:border-t-0 lg:pl-6">
@@ -638,7 +659,11 @@ export default function ProjectDetailContent({ slug, initialProject }: Props) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              otherProjects.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
+            }`}
+          >
             {otherProjects.map((other) => (
               <Link
                 key={other.id}
@@ -646,7 +671,7 @@ export default function ProjectDetailContent({ slug, initialProject }: Props) {
                 className="group flex flex-col rounded-2xl overflow-hidden bg-[#0d1d35]/75 border border-[#93c5fd]/18 hover:border-[#6ea8fe]/50 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_18px_40px_-24px_rgba(2,6,16,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6ea8fe]"
               >
                 {other.media?.thumbnail?.url && (
-                  <div className="relative aspect-[16/9.5] w-full overflow-hidden bg-[#050d1a]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#050d1a]">
                     <Image
                       src={other.media.thumbnail.url}
                       alt={other.title}

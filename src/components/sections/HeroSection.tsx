@@ -10,6 +10,17 @@ const BOOKS_BY_LANG: Record<'id' | 'en', EliasBook[]> = {
   id: [
     {
       label: 'Studi Kasus 01',
+      title: 'Jovix AI Business Analytics',
+      topics: ['Next.js 16', 'FastAPI'],
+      chapter: '21 Hari · Full-Stack AI',
+      chapterTitle: 'Audit KPI Bebas Halusinasi',
+      text: 'Mengubah PDF, CSV, dan Excel menjadi dashboard 37 KPI berkutipan bukti, 24 policy RLS, dan Copilot stateful.',
+      image: '/projects/jovixAi/thumbnail.png',
+      imageAlt: 'Tampilan beranda platform web AI Business Analytics Jovix AI',
+      href: '/projects/jovix-ai-business-analytics',
+    },
+    {
+      label: 'Studi Kasus 02',
       title: 'Jovique Official Store',
       topics: ['Next.js', 'Supabase'],
       chapter: '14 Hari · E-Commerce D2C',
@@ -20,7 +31,7 @@ const BOOKS_BY_LANG: Record<'id' | 'en', EliasBook[]> = {
       href: '/projects/jovique-official-store',
     },
     {
-      label: 'Studi Kasus 02',
+      label: 'Studi Kasus 03',
       title: 'RevLume Movie Explorer',
       topics: ['React', 'TMDB API'],
       chapter: '14 Hari · SPA Interaktif',
@@ -31,7 +42,7 @@ const BOOKS_BY_LANG: Record<'id' | 'en', EliasBook[]> = {
       href: '/projects/revlume-movie-explorer',
     },
     {
-      label: 'Studi Kasus 03',
+      label: 'Studi Kasus 04',
       title: "Barber'O Reservation",
       topics: ['HTML5', 'Vanilla JS'],
       chapter: '7 Hari · Web Standar',
@@ -45,6 +56,17 @@ const BOOKS_BY_LANG: Record<'id' | 'en', EliasBook[]> = {
   en: [
     {
       label: 'Case Study 01',
+      title: 'Jovix AI Business Analytics',
+      topics: ['Next.js 16', 'FastAPI'],
+      chapter: '21 Days · Full-Stack AI',
+      chapterTitle: 'Evidence-Grounded KPI Audits',
+      text: 'Turns raw PDF, CSV, and Excel reports into audited 37-KPI dashboards, 24 RLS policies, and a stateful Copilot.',
+      image: '/projects/jovixAi/thumbnail.png',
+      imageAlt: 'Jovix AI Business Analytics web platform interface preview',
+      href: '/projects/jovix-ai-business-analytics',
+    },
+    {
+      label: 'Case Study 02',
       title: 'Jovique Official Store',
       topics: ['Next.js', 'Supabase'],
       chapter: '14 Days · D2C Commerce',
@@ -55,7 +77,7 @@ const BOOKS_BY_LANG: Record<'id' | 'en', EliasBook[]> = {
       href: '/projects/jovique-official-store',
     },
     {
-      label: 'Case Study 02',
+      label: 'Case Study 03',
       title: 'RevLume Movie Explorer',
       topics: ['React', 'TMDB API'],
       chapter: '14 Days · Interactive SPA',
@@ -66,7 +88,7 @@ const BOOKS_BY_LANG: Record<'id' | 'en', EliasBook[]> = {
       href: '/projects/revlume-movie-explorer',
     },
     {
-      label: 'Case Study 03',
+      label: 'Case Study 04',
       title: "Barber'O Reservation",
       topics: ['HTML5', 'Vanilla JS'],
       chapter: '7 Days · Zero Overhead',
@@ -225,6 +247,7 @@ export default function HeroSection() {
           readLabel: lang === 'en' ? 'Open' : 'Buka',
         },
       }}
+      locale={lang === 'en' ? 'en-US' : 'id-ID'}
       snow
     />
   );

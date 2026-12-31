@@ -68,7 +68,7 @@ export const translations = {
     en: 'Evolution & Journey',
   },
   'about.title': {
-    id: 'Technical Journey',
+    id: 'Perjalanan Teknis',
     en: 'Technical Journey',
   },
   'about.description': {
@@ -156,11 +156,11 @@ export const translations = {
 
   // --- Contact Section ---
   'contact.eyebrow': {
-    id: 'Hubungi Saya',
+    id: 'Mari Berdiskusi',
     en: 'Get In Touch',
   },
   'contact.title': {
-    id: 'Contact Me',
+    id: 'Hubungi Saya',
     en: 'Contact Me',
   },
   'contact.heading1': {
@@ -168,7 +168,7 @@ export const translations = {
     en: 'Need further information?',
   },
   'contact.heading2': {
-    id: 'Mari terhubung dan berdiskusi dengan kami',
+    id: 'Mari terhubung dan berdiskusi dengan saya',
     en: "Let's connect and discuss your vision",
   },
   'contact.subheading': {

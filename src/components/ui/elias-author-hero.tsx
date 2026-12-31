@@ -194,6 +194,8 @@ export interface EliasProps {
   splash?: Partial<EliasSplash>;
   /** Forces reduced motion on or off; by default the visitor's prefers-reduced-motion setting is used */
   reducedMotion?: boolean;
+  /** Locale used for date formatting (e.g. 'id-ID' or 'en-US'). Default: 'en-US' */
+  locale?: string;
   /** Enables lightweight continuous snowfall inside the hero section */
   snow?: boolean;
   /** Extra classes for the outer wrapper */
@@ -250,6 +252,7 @@ interface EliasContextValue {
   MOTION: EliasMotion;
   SPLASH: EliasSplash;
   REDUCED: boolean | undefined;
+  LOCALE: string;
   SNOW: boolean;
 }
 
@@ -929,10 +932,10 @@ const SocialLinks = () => {
 
 type Stage = 'typing' | 'pressing' | 'sealing';
 
-const tomorrowLabel = () => {
+const tomorrowLabel = (locale = 'en-US') => {
   const date = new Date();
   date.setDate(date.getDate() + 1);
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return date.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 };
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -1164,7 +1167,7 @@ const SealedBottle = ({ date }: SealedBottleProps) => {
 };
 
 const TomorrowLetter = () => {
-  const { LETTER, MOTION } = useElias();
+  const { LETTER, LOCALE, MOTION } = useElias();
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState(0);
   const [stage, setStage] = useState<Stage>('typing');
@@ -1283,9 +1286,9 @@ const TomorrowLetter = () => {
               transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
             >
               <p className="ea-letter-eyebrow">
-                {LETTER.sealing} · {tomorrowLabel()}
+                {LETTER.sealing} · {tomorrowLabel(LOCALE)}
               </p>
-              <SealedBottle date={tomorrowLabel()} />
+              <SealedBottle date={tomorrowLabel(LOCALE)} />
             </m.div>
           )}
         </AnimatePresence>
@@ -1505,7 +1508,7 @@ const FeaturedBook = () => {
         >
           <Link
             href={activeHref}
-            aria-label={`Read case study: ${project.title}`}
+            aria-label={`${BOOK_CARD.open}: ${project.title}`}
             className="ea-book-arrow relative block rounded-full after:absolute after:-inset-2"
           >
             <span className="ea-cta-mark ea-cta-diagonal">
@@ -1853,6 +1856,7 @@ const Elias = ({
   motion,
   splash,
   reducedMotion,
+  locale = 'en-US',
   snow = false,
   className,
 }: EliasProps) => {
@@ -1882,6 +1886,7 @@ const Elias = ({
     },
     SPLASH: { ...DEFAULT_SPLASH, ...splash },
     REDUCED: reducedMotion,
+    LOCALE: locale,
     SNOW: snow,
   };
 

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion, type PanInfo } from "framer-motion";
-import { SquareArrowOutUpRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, SquareArrowOutUpRight } from "lucide-react";
 import Link from "next/link";
 
 function cn(...classes: Array<string | undefined | null | false>) {
@@ -61,6 +61,7 @@ export type CardStackProps<T extends CardStackItem> = {
 
   /** UI */
   showDots?: boolean;
+  lang?: "id" | "en";
   className?: string;
 
   /** Hooks */
@@ -113,6 +114,7 @@ export function CardStack<T extends CardStackItem>({
   pauseOnHover = true,
 
   showDots = true,
+  lang = "id",
   className,
 
   onChangeIndex,
@@ -232,23 +234,20 @@ export function CardStack<T extends CardStackItem>({
               const abs = Math.abs(off);
               const visible = abs <= maxOffset;
 
-              // hide far-away cards cleanly
-              if (!visible) return null;
-
-              // fan geometry
-              const rotateZ = off * stepDeg;
-              const x = off * cardSpacing;
-              const y = abs * 8; // subtle arc-down feel
-              const z = -abs * depthPx;
+              // Tuck hidden/opposite cards cleanly behind center instead of sticking out asymmetrically
+              const rotateZ = visible ? off * stepDeg : 0;
+              const x = visible ? off * cardSpacing : 0;
+              const y = visible ? abs * 8 : 18;
+              const z = visible ? -abs * depthPx : -(maxOffset + 1) * depthPx;
 
               const isActive = off === 0;
 
-              const scale = isActive ? activeScale : inactiveScale;
+              const scale = visible ? (isActive ? activeScale : inactiveScale) : Math.max(0.8, inactiveScale - 0.08);
               const lift = isActive ? -activeLiftPx : 0;
 
               const rotateX = isActive ? 0 : tiltXDeg;
 
-              const zIndex = 100 - abs;
+              const zIndex = visible ? 100 - abs : 50;
 
               // drag only on the active card (optimized for mobile swipe feel)
               const dragProps = isActive
@@ -275,9 +274,11 @@ export function CardStack<T extends CardStackItem>({
               return (
                 <motion.div
                   key={item.id}
+                  aria-hidden={!visible}
                   className={cn(
                     "absolute bottom-0 rounded-2xl border-4 border-black/10 dark:border-white/10 overflow-hidden shadow-xl",
                     "will-change-transform select-none",
+                    !visible && "pointer-events-none",
                     isActive
                       ? "cursor-grab active:cursor-grabbing"
                       : "cursor-pointer",
@@ -293,7 +294,7 @@ export function CardStack<T extends CardStackItem>({
                     reduceMotion
                       ? false
                       : {
-                          opacity: 0,
+                          opacity: visible ? 1 : 0,
                           y: y + 40,
                           x,
                           rotateZ,
@@ -302,7 +303,7 @@ export function CardStack<T extends CardStackItem>({
                         }
                   }
                   animate={{
-                    opacity: 1,
+                    opacity: visible ? 1 : 0,
                     x,
                     y: y + lift,
                     rotateZ,
@@ -314,7 +315,9 @@ export function CardStack<T extends CardStackItem>({
                     stiffness: springStiffness,
                     damping: springDamping,
                   }}
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    if (visible) setActive(i);
+                  }}
                   {...dragProps}
                 >
                   <div
@@ -337,33 +340,60 @@ export function CardStack<T extends CardStackItem>({
         </div>
       </div>
 
-      {/* Dots navigation centered at bottom */}
+      {/* Dots & Prev/Next controls centered at bottom */}
       {showDots ? (
         <div className="mt-6 flex items-center justify-center gap-3">
-          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={prev}
+            disabled={!canGoPrev}
+            aria-label={lang === "en" ? "Previous project" : "Proyek sebelumnya"}
+            className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full bg-[#0d1d35]/85 hover:bg-[#13294b] text-[#b8cae2] hover:text-white border border-[#93c5fd]/22 hover:border-[#6ea8fe]/55 transition-all active:scale-95 disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="flex items-center gap-1">
             {items.map((it, idx) => {
               const on = idx === active;
               return (
                 <button
                   key={it.id}
+                  type="button"
                   onClick={() => setActive(idx)}
-                  className={cn(
-                    "h-2 w-2 rounded-full transition cursor-pointer",
-                    on
-                      ? "bg-indigo-500 scale-125"
-                      : "bg-zinc-600 hover:bg-zinc-400",
-                  )}
-                  aria-label={`Go to ${it.title}`}
-                />
+                  aria-current={on ? "true" : undefined}
+                  className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+                  aria-label={lang === "en" ? `Go to ${it.title}` : `Pilih ${it.title}`}
+                >
+                  <span
+                    className={cn(
+                      "h-2 rounded-full transition-all duration-200",
+                      on
+                        ? "w-6 bg-[#6ea8fe] shadow-[0_0_12px_rgba(110,168,254,0.65)]"
+                        : "w-2 bg-[#93c5fd]/30 hover:bg-[#93c5fd]/65",
+                    )}
+                  />
+                </button>
               );
             })}
           </div>
+
+          <button
+            type="button"
+            onClick={next}
+            disabled={!canGoNext}
+            aria-label={lang === "en" ? "Next project" : "Proyek berikutnya"}
+            className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full bg-[#0d1d35]/85 hover:bg-[#13294b] text-[#b8cae2] hover:text-white border border-[#93c5fd]/22 hover:border-[#6ea8fe]/55 transition-all active:scale-95 disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
           {activeItem.href ? (
             <Link
               href={activeItem.href}
               {...(isExternalHref ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="text-zinc-400 hover:text-white transition"
-              aria-label="Open link"
+              className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full text-[#93a7c4] hover:text-[#f1f5fa] transition-colors focus-visible:outline-2 focus-visible:outline-[#6ea8fe]"
+              aria-label={lang === "en" ? `Open ${activeItem.title}` : `Buka ${activeItem.title}`}
             >
               <SquareArrowOutUpRight className="h-4 w-4" />
             </Link>

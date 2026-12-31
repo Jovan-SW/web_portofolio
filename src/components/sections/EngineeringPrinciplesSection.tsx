@@ -45,7 +45,7 @@ export default function EngineeringPrinciplesSection() {
         <div className="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8 items-stretch">
           {/* Card 1: Zero-Trust & Database-Level Security */}
           <BentoCard
-            eyebrow="Zero-Trust · Data Security"
+            eyebrow={lang === 'en' ? 'Zero-Trust · Data Security' : 'Zero-Trust · Keamanan Data'}
             title={
               lang === 'en'
                 ? 'Zero-Trust Database-Level Security'
@@ -62,7 +62,7 @@ export default function EngineeringPrinciplesSection() {
 
           {/* Card 2: End-to-End Type Safety & Contracts */}
           <BentoCard
-            eyebrow="Contracts · Type Safety"
+            eyebrow={lang === 'en' ? 'Contracts · Type Safety' : 'Kontrak · Type Safety'}
             title={
               lang === 'en'
                 ? 'End-to-End Type Safety & Contracts'
@@ -79,7 +79,7 @@ export default function EngineeringPrinciplesSection() {
 
           {/* Card 3: Low-Latency Scalable Architecture */}
           <BentoCard
-            eyebrow="Scale · Low Latency"
+            eyebrow={lang === 'en' ? 'Scale · Low Latency' : 'Skala · Latensi Rendah'}
             title={
               lang === 'en'
                 ? 'Low-Latency Scalable Architecture'
@@ -96,7 +96,7 @@ export default function EngineeringPrinciplesSection() {
 
           {/* Card 4: Transaction Integrity & System Resilience */}
           <BentoCard
-            eyebrow="Fault Tolerance · ACID"
+            eyebrow={lang === 'en' ? 'Fault Tolerance · ACID' : 'Ketahanan · ACID'}
             title={
               lang === 'en'
                 ? 'Transaction Integrity & System Resilience'
