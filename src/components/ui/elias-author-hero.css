@@ -1470,7 +1470,7 @@
     position: absolute;
     z-index: 3;
     font-size: max(13px, 13 * var(--ea-u));
-    top: max(var(--ea-last-top) + 40 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 76 * var(--ea-u) - 40px);
+    top: max(var(--ea-last-top) + 40 * var(--ea-u) + max(336 * var(--ea-u), 316px), 100% - 76 * var(--ea-u) - 40px);
     left: 0;
   }
 }
